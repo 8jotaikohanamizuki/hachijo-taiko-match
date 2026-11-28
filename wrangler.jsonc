@@ -6,15 +6,6 @@
   "assets": {
     "directory": "./public",
     "binding": "ASSETS"
-  }
-  {
-  "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "hachijo-taiko-match",
-  "main": "src/index.ts",
-  "compatibility_date": "2024-11-01",
-  "assets": {
-    "directory": "./public",
-    "binding": "ASSETS"
   },
   "d1_databases": [
     {
