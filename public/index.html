@@ -3,1832 +3,559 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>八丈太鼓やろうぜ！ | match.hachijotaiko.tokyo</title>
-  <!-- Tailwind CSS CDN -->
+  <title>八丈太鼓やろうぜ！ | 打ち手＆パートナーマッチング</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Noto Sans JP & Shippori Mincho -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Shippori+Mincho:wght@600;700;800&display=swap" rel="stylesheet" />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            kuro: '#181512',
-            tobi: '#4A2C1D',
-            yamabuki: '#D99B26',
-            kogane: '#F2C94C',
-            washi: '#FAF7F2',
-            washiDark: '#F0E9DC',
-          },
-          fontFamily: {
-            sans: ['"Noto Sans JP"', 'sans-serif'],
-            serif: ['"Shippori Mincho"', 'serif'],
-          },
-        },
-      },
-    };
-  </script>
-
   <style>
-    /* 黄八丈の格子柄（チェック模様）アクセント */
-    .kihachijo-plaid {
-      background-color: #181512;
-      background-image:
-        linear-gradient(90deg, rgba(217, 155, 38, 0.18) 1px, transparent 1px),
-        linear-gradient(0deg, rgba(217, 155, 38, 0.18) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(74, 44, 29, 0.45) 6px, transparent 6px),
-        linear-gradient(0deg, rgba(74, 44, 29, 0.45) 6px, transparent 6px);
-      background-size: 24px 24px, 24px 24px, 48px 48px, 48px 48px;
-    }
-
-    .kihachijo-plaid-light {
-      background-color: #FAF7F2;
-      background-image:
-        linear-gradient(90deg, rgba(217, 155, 38, 0.08) 1px, transparent 1px),
-        linear-gradient(0deg, rgba(217, 155, 38, 0.08) 1px, transparent 1px);
-      background-size: 20px 20px;
-    }
-
-    .kihachijo-border-top {
-      background: repeating-linear-gradient(
-        90deg,
-        #181512 0px,
-        #181512 16px,
-        #D99B26 16px,
-        #D99B26 22px,
-        #4A2C1D 22px,
-        #4A2C1D 38px,
-        #F2C94C 38px,
-        #F2C94C 42px
-      );
-      height: 5px;
-    }
-
-    /* カスタムアニメーション */
-    @keyframes taikoPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.08); }
-    }
-    .animate-taiko {
-      animation: taikoPulse 0.7s ease-in-out infinite;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .animate-fade-in {
-      animation: fadeIn 0.35s ease-out forwards;
-    }
-
-    /* スクロールバーの微調整 */
-    body {
-      background-color: #FAF7F2;
-      color: #181512;
-      overflow-x: hidden;
-    }
+    body { background-color: #14110f; color: #f5efe6; font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; }
+    .gold-border { border-color: #c89d4c; }
+    .gold-text { color: #e5b85c; }
+    .gold-bg { background-color: #c89d4c; color: #14110f; }
+    .card-bg { background-color: #1f1a17; border: 1px solid #382e27; }
+    .chip-check:checked + label { background-color: #c89d4c; color: #14110f; border-color: #c89d4c; font-weight: bold; }
   </style>
 </head>
-<body class="font-sans antialiased min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col">
 
-  <!-- =========================================================
-       ヘッダー（黄八丈格子柄＋Googleログインデモ）
-       ========================================================= -->
-  <header class="sticky top-0 z-40 shadow-md">
-    <div class="kihachijo-plaid text-washi">
-      <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
-        <!-- ロゴ・タイトル -->
-        <div class="flex items-center gap-3 min-w-0">
-          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-kogane to-yamabuki p-0.5 flex-shrink-0 shadow-md">
-            <div class="w-full h-full bg-kuro rounded-[10px] flex items-center justify-center">
-              <!-- 太鼓とバチのインラインSVGアイコン -->
-              <svg class="w-7 h-7" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="20" cy="21" r="13" fill="#FAF7F2" stroke="#D99B26" stroke-width="2.5"/>
-                <circle cx="20" cy="21" r="9.5" stroke="#4A2C1D" stroke-width="1.2" stroke-dasharray="2 2"/>
-                <line x1="8" y1="7" x2="22" y2="21" stroke="#F2C94C" stroke-width="3" stroke-linecap="round"/>
-                <line x1="32" y1="7" x2="18" y2="21" stroke="#D99B26" stroke-width="3" stroke-linecap="round"/>
-              </svg>
-            </div>
-          </div>
-          <div class="min-w-0">
-            <h1 class="font-serif font-extrabold text-base sm:text-xl tracking-wide text-kogane truncate">
-              八丈太鼓やろうぜ！
-            </h1>
-            <p class="text-[11px] sm:text-xs text-washi/70 tracking-wider truncate">
-              match.hachijotaiko.tokyo
-            </p>
-          </div>
+  <!-- ヘッダー -->
+  <header class="border-b border-[#382e27] bg-[#1a1512] sticky top-0 z-50">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="text-2xl">🥁</span>
+        <div>
+          <h1 class="text-lg md:text-xl font-bold tracking-wider gold-text">八丈太鼓やろうぜ！</h1>
+          <p class="text-[11px] text-stone-400">HACHIJO TAIKO SESSION & PARTNER MATCH</p>
         </div>
-
-        <!-- Googleログイン（デモ）ボタン -->
-        <button
-          id="google-auth-btn"
-          type="button"
-          onclick="toggleGoogleAuth()"
-          class="flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all shadow-sm bg-washi text-kuro hover:bg-kogane hover:text-kuro border border-yamabuki/40 flex-shrink-0"
-        >
-          <span id="google-auth-icon" class="flex items-center">
-            <svg class="w-4 h-4" viewBox="0 0 24 24">
-              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
-              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
-              <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
-              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
-            </svg>
-          </span>
-          <span id="google-auth-label">Googleでログイン（デモ）</span>
-        </button>
+      </div>
+      <div id="auth-area" class="flex items-center gap-3">
+        <span class="text-xs text-stone-400">読み込み中...</span>
       </div>
     </div>
-    <!-- 黄八丈ストライプライン -->
-    <div class="kihachijo-border-top"></div>
-
-    <!-- 3つのメイン画面切り替えナビゲーションタブ -->
-    <nav class="bg-washi/95 backdrop-blur border-b border-tobi/15">
-      <div class="max-w-5xl mx-auto px-2 sm:px-4 grid grid-cols-3 gap-1 sm:gap-2 py-2">
-        <button
-          id="tab-btn-profile"
-          type="button"
-          onclick="switchTab('profile')"
-          class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition-all"
-        >
-          <span class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-black bg-yamabuki text-kuro">1</span>
-          <span>プロフィール入力</span>
-        </button>
-        <button
-          id="tab-btn-diagnosis"
-          type="button"
-          onclick="switchTab('diagnosis')"
-          class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition-all"
-        >
-          <span class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-black bg-tobi/15 text-tobi">2</span>
-          <span>AI性格診断</span>
-        </button>
-        <button
-          id="tab-btn-matching"
-          type="button"
-          onclick="switchTab('matching')"
-          class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition-all"
-        >
-          <span class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-black bg-tobi/15 text-tobi">3</span>
-          <span>マッチング一覧</span>
-        </button>
-      </div>
-    </nav>
   </header>
 
-  <!-- =========================================================
-       メインコンテンツ
-       ========================================================= -->
-  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+  <!-- メインコンテンツ -->
+  <main class="max-w-5xl mx-auto w-full px-4 py-6 flex-1">
 
-    <!-- =======================================================
-         画面1：プロフィール入力
-         ======================================================= -->
-    <section id="view-profile" class="animate-fade-in space-y-6">
-      <!-- 導入バナー＆サンプル入力ボタン -->
-      <div class="rounded-2xl bg-gradient-to-r from-kuro via-tobi to-kuro text-washi p-5 sm:p-6 shadow-lg relative overflow-hidden border border-yamabuki/40">
-        <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <span class="inline-block px-2.5 py-0.5 rounded-full bg-yamabuki/20 border border-kogane/40 text-kogane text-xs font-bold mb-2">
-              セッション仲間探し ＆ 恋活・婚活
-            </span>
-            <h2 class="font-serif text-xl sm:text-2xl font-extrabold text-washi">
-              あなたの「八丈太鼓プロフィール」を登録
-            </h2>
-            <p class="text-xs sm:text-sm text-washi/80 mt-1">
-              バチのこだわりや得意な下拍子を入力すると、AIがあなたの太鼓タイプと相性抜群の相手を導き出します。
-            </p>
-          </div>
-          <button
-            type="button"
-            onclick="fillSampleProfile()"
-            class="px-4 py-3 rounded-xl bg-kogane hover:bg-yamabuki text-kuro font-extrabold text-sm shadow-md transition-all flex items-center justify-center gap-2 whitespace-nowrap active:scale-95"
-          >
-            <span>✨ サンプル入力</span>
-          </button>
+    <!-- タブナビゲーション -->
+    <div class="flex border-b border-[#382e27] mb-6 gap-2">
+      <button onclick="switchTab('discover')" id="tab-discover" class="px-4 py-2.5 text-sm font-bold border-b-2 border-[#e5b85c] gold-text">
+        🔥 打ち手を探す
+      </button>
+      <button onclick="switchTab('profile')" id="tab-profile" class="px-4 py-2.5 text-sm font-bold border-b-2 border-transparent text-stone-400 hover:text-stone-200">
+        ✏️ マイプロフィール＆AI性格診断
+      </button>
+    </div>
+
+    <!-- タブ1：打ち手を探す（マッチング一覧） -->
+    <section id="view-discover">
+      <div id="login-banner" class="hidden card-bg rounded-xl p-5 mb-6 border-l-4 gold-border flex flex-col md:flex-row items-center justify-between gap-4">
+        <div>
+          <h2 class="font-bold text-base gold-text">ログインして打ち手仲間と繋がろう！</h2>
+          <p class="text-xs text-stone-300 mt-1">Googleアカウントでログインすると、自分のバチ仕様・衣装の好み・AI性格診断の登録や「叩こう！」「気になる！」の送信ができます。</p>
         </div>
+        <a href="/api/auth/login" class="gold-bg px-5 py-2.5 rounded-lg font-bold text-sm whitespace-nowrap hover:opacity-90 transition">
+          Googleでログイン / 新規登録
+        </a>
       </div>
 
-      <form id="profile-form" onsubmit="saveProfileAndProceed(event)" class="space-y-6">
-        <!-- 1. 基本情報 -->
-        <div class="bg-white rounded-2xl shadow-sm border border-tobi/15 overflow-hidden">
-          <div class="bg-washiDark/70 px-5 py-3.5 border-b border-tobi/10 flex items-center gap-2">
-            <span class="w-1.5 h-5 rounded-full bg-yamabuki"></span>
-            <h3 class="font-serif font-bold text-base sm:text-lg text-tobi">1. 基本情報・探している関係</h3>
-          </div>
-          <div class="p-5 sm:p-6 space-y-5">
-            <!-- ニックネーム & 地域 -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <div>
-                <label class="block text-sm font-bold text-kuro mb-1.5" for="nickname">
-                  ニックネーム <span class="text-red-600 text-xs">*必須</span>
-                </label>
-                <input
-                  id="nickname"
-                  type="text"
-                  required
-                  placeholder="例：ゆうきち太郎 / はちじょう花子"
-                  class="w-full px-4 py-3 rounded-xl border border-tobi/20 bg-washi/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-yamabuki text-sm"
-                />
-              </div>
-              <div>
-                <label class="block text-sm font-bold text-kuro mb-1.5" for="region">
-                  住んでいる地域 <span class="text-red-600 text-xs">*必須</span>
-                </label>
-                <select
-                  id="region"
-                  class="w-full px-4 py-3 rounded-xl border border-tobi/20 bg-washi/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-yamabuki text-sm"
-                >
-                  <option value="東京都（八丈島）">東京都（八丈島）</option>
-                  <option value="東京都（本土・23区/多摩）" selected>東京都（本土・23区/多摩）</option>
-                  <option value="神奈川県">神奈川県</option>
-                  <option value="千葉県">千葉県</option>
-                  <option value="埼玉県">埼玉県</option>
-                  <option value="大阪府">大阪府</option>
-                  <option value="愛知県">愛知県</option>
-                  <option value="福岡県">福岡県</option>
-                  <option value="その他都道府県">その他都道府県</option>
-                  <option value="海外">海外</option>
-                </select>
-              </div>
-            </div>
+      <!-- フィルター -->
+      <div class="flex flex-wrap gap-2 mb-5">
+        <button onclick="filterUsers('all')" class="filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-[#c89d4c] text-[#14110f]" data-filter="all">すべて表示</button>
+        <button onclick="filterUsers('session')" class="filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-[#29221e] text-stone-300 border border-[#382e27]" data-filter="session">🥁 太鼓セッション希望</button>
+        <button onclick="filterUsers('romance')" class="filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-[#29221e] text-stone-300 border border-[#382e27]" data-filter="romance">💛 パートナー・恋愛も意識</button>
+      </div>
 
-            <!-- 活動エリア & フットワーク -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <div>
-                <label class="block text-sm font-bold text-kuro mb-1.5" for="practiceArea">
-                  主な活動・練習エリア
-                </label>
-                <input
-                  id="practiceArea"
-                  type="text"
-                  placeholder="例：都内のスタジオ、八丈島・大賀郷、横浜周辺"
-                  class="w-full px-4 py-3 rounded-xl border border-tobi/20 bg-washi/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-yamabuki text-sm"
-                />
-              </div>
-              <div>
-                <label class="block text-sm font-bold text-kuro mb-1.5" for="footwork">
-                  遠征・移動のフットワーク
-                </label>
-                <select
-                  id="footwork"
-                  class="w-full px-4 py-3 rounded-xl border border-tobi/20 bg-washi/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-yamabuki text-sm"
-                >
-                  <option value="地元・近場メイン">地元・近場メイン</option>
-                  <option value="関東圏なら行ける" selected>関東圏なら行ける</option>
-                  <option value="八丈島・本土へ遠征あり">八丈島・本土へ遠征あり</option>
-                  <option value="まずはオンラインで交流">まずはオンラインで交流</option>
-                </select>
-              </div>
-            </div>
+      <div id="users-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <p class="text-sm text-stone-400">打ち手データを読み込んでいます...</p>
+      </div>
+    </section>
 
-            <!-- 自分の性自認 -->
-            <div class="p-4 rounded-xl bg-washi/80 border border-tobi/10 space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <label class="text-sm font-bold text-kuro">自分の性自認</label>
-                <label class="inline-flex items-center gap-2 text-xs font-medium text-tobi cursor-pointer select-none">
-                  <input id="genderPublic" type="checkbox" checked class="w-4 h-4 accent-yamabuki rounded" />
-                  <span>プロフィールに公開する</span>
-                </label>
-              </div>
-              <div class="flex flex-wrap gap-2">
-                <label class="cursor-pointer">
-                  <input type="radio" name="gender" value="男性" class="peer sr-only" onchange="toggleOtherGender()" checked />
-                  <span class="inline-block px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-tobi/20 bg-white peer-checked:bg-tobi peer-checked:text-kogane peer-checked:border-tobi transition-all">男性</span>
-                </label>
-                <label class="cursor-pointer">
-                  <input type="radio" name="gender" value="女性" class="peer sr-only" onchange="toggleOtherGender()" />
-                  <span class="inline-block px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-tobi/20 bg-white peer-checked:bg-tobi peer-checked:text-kogane peer-checked:border-tobi transition-all">女性</span>
-                </label>
-                <label class="cursor-pointer">
-                  <input type="radio" name="gender" value="ノンバイナリー・Xジェンダー" class="peer sr-only" onchange="toggleOtherGender()" />
-                  <span class="inline-block px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-tobi/20 bg-white peer-checked:bg-tobi peer-checked:text-kogane peer-checked:border-tobi transition-all">ノンバイナリー・Xジェンダー</span>
-                </label>
-                <label class="cursor-pointer">
-                  <input type="radio" name="gender" value="その他" class="peer sr-only" onchange="toggleOtherGender()" />
-                  <span class="inline-block px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-tobi/20 bg-white peer-checked:bg-tobi peer-checked:text-kogane peer-checked:border-tobi transition-all">その他（記述式）</span>
-                </label>
-                <label class="cursor-pointer">
-                  <input type="radio" name="gender" value="回答しない" class="peer sr-only" onchange="toggleOtherGender()" />
-                  <span class="inline-block px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-tobi/20 bg-white peer-checked:bg-tobi peer-checked:text-kogane peer-checked:border-tobi transition-all">回答しない</span>
-                </label>
-              </div>
-              <input
-                id="genderOther"
-                type="text"
-                placeholder="性自認を自由にご記入ください"
-                class="hidden w-full sm:w-1/2 px-3.5 py-2.5 rounded-xl border border-tobi/20 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-yamabuki"
-              />
-            </div>
+    <!-- タブ2：マイプロフィール＆AI性格診断 -->
+    <section id="view-profile" class="hidden">
+      <div id="profile-login-required" class="hidden card-bg rounded-xl p-8 text-center">
+        <p class="text-base font-bold mb-2">プロフィール作成とAI性格診断にはログインが必要です</p>
+        <p class="text-xs text-stone-400 mb-5">Googleアカウントでログインすると、あなたのデータが安全に保存されます。</p>
+        <a href="/api/auth/login" class="inline-block gold-bg px-6 py-3 rounded-lg font-bold text-sm">Googleでログインする</a>
+      </div>
 
-            <!-- 探している目的 -->
+      <form id="profile-form" onsubmit="saveProfile(event)" class="hidden space-y-6">
+        <!-- 基本情報 -->
+        <div class="card-bg rounded-xl p-5 space-y-4">
+          <h3 class="font-bold text-base gold-text border-b border-[#382e27] pb-2">1. 基本プロフィール・目的</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label class="block text-sm font-bold text-kuro mb-2">探している目的（複数選択可）</label>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                <label class="cursor-pointer">
-                  <input type="checkbox" name="purpose" value="🥁 ガチ練習・セッション仲間" class="peer sr-only" checked />
-                  <div class="p-3 rounded-xl border border-tobi/20 bg-washi/40 peer-checked:bg-yamabuki/20 peer-checked:border-yamabuki peer-checked:ring-1 peer-checked:ring-yamabuki text-sm font-bold text-kuro text-center transition-all">
-                    🥁 ガチ練習・セッション仲間
-                  </div>
-                </label>
-                <label class="cursor-pointer">
-                  <input type="checkbox" name="purpose" value="🍻 太鼓トーク・飲み仲間" class="peer sr-only" checked />
-                  <div class="p-3 rounded-xl border border-tobi/20 bg-washi/40 peer-checked:bg-yamabuki/20 peer-checked:border-yamabuki peer-checked:ring-1 peer-checked:ring-yamabuki text-sm font-bold text-kuro text-center transition-all">
-                    🍻 太鼓トーク・飲み仲間
-                  </div>
-                </label>
-                <label class="cursor-pointer">
-                  <input type="checkbox" name="purpose" value="💛 恋活・婚活" class="peer sr-only" />
-                  <div class="p-3 rounded-xl border border-tobi/20 bg-washi/40 peer-checked:bg-yamabuki/20 peer-checked:border-yamabuki peer-checked:ring-1 peer-checked:ring-yamabuki text-sm font-bold text-kuro text-center transition-all">
-                    💛 恋活・婚活
-                  </div>
-                </label>
-              </div>
+              <label class="block text-xs text-stone-300 mb-1">ニックネーム *</label>
+              <input type="text" id="f-nickname" required placeholder="例：八丈太郎" class="w-full bg-[#14110f] border border-[#382e27] rounded-lg px-3 py-2 text-sm" />
             </div>
-
-            <!-- マッチング対象の性別 -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
-              <div class="p-4 rounded-xl bg-washi/60 border border-tobi/10">
-                <label class="block text-xs font-bold text-tobi mb-2">🥁 セッション仲間の対象性別</label>
-                <div class="flex flex-wrap gap-2">
-                  <label class="cursor-pointer">
-                    <input type="radio" name="sessionTarget" value="性別を問わない" class="peer sr-only" checked />
-                    <span class="inline-block px-3 py-1.5 rounded-lg text-xs font-bold border border-tobi/20 bg-white peer-checked:bg-kuro peer-checked:text-kogane transition-all">性別を問わない</span>
-                  </label>
-                  <label class="cursor-pointer">
-                    <input type="radio" name="sessionTarget" value="同性のみ" class="peer sr-only" />
-                    <span class="inline-block px-3 py-1.5 rounded-lg text-xs font-bold border border-tobi/20 bg-white peer-checked:bg-kuro peer-checked:text-kogane transition-all">同性のみ</span>
-                  </label>
-                  <label class="cursor-pointer">
-                    <input type="radio" name="sessionTarget" value="異性のみ" class="peer sr-only" />
-                    <span class="inline-block px-3 py-1.5 rounded-lg text-xs font-bold border border-tobi/20 bg-white peer-checked:bg-kuro peer-checked:text-kogane transition-all">異性のみ</span>
-                  </label>
-                </div>
-              </div>
-              <div class="p-4 rounded-xl bg-washi/60 border border-tobi/10">
-                <label class="block text-xs font-bold text-tobi mb-2">💛 恋活・婚活の対象性別（複数選択可）</label>
-                <div class="flex flex-wrap gap-2">
-                  <label class="cursor-pointer">
-                    <input type="checkbox" name="romanceTarget" value="男性" class="peer sr-only" />
-                    <span class="inline-block px-3 py-1.5 rounded-lg text-xs font-bold border border-tobi/20 bg-white peer-checked:bg-tobi peer-checked:text-kogane transition-all">男性</span>
-                  </label>
-                  <label class="cursor-pointer">
-                    <input type="checkbox" name="romanceTarget" value="女性" class="peer sr-only" checked />
-                    <span class="inline-block px-3 py-1.5 rounded-lg text-xs font-bold border border-tobi/20 bg-white peer-checked:bg-tobi peer-checked:text-kogane transition-all">女性</span>
-                  </label>
-                  <label class="cursor-pointer">
-                    <input type="checkbox" name="romanceTarget" value="ノンバイナリー・Xジェンダー" class="peer sr-only" />
-                    <span class="inline-block px-3 py-1.5 rounded-lg text-xs font-bold border border-tobi/20 bg-white peer-checked:bg-tobi peer-checked:text-kogane transition-all">ノンバイナリー・Xジェンダー</span>
-                  </label>
-                  <label class="cursor-pointer">
-                    <input type="checkbox" name="romanceTarget" value="こだわらない" class="peer sr-only" />
-                    <span class="inline-block px-3 py-1.5 rounded-lg text-xs font-bold border border-tobi/20 bg-white peer-checked:bg-tobi peer-checked:text-kogane transition-all">こだわらない</span>
-                  </label>
-                </div>
-              </div>
+            <div>
+              <label class="block text-xs text-stone-300 mb-1">居住都道府県 *</label>
+              <select id="f-region" class="w-full bg-[#14110f] border border-[#382e27] rounded-lg px-3 py-2 text-sm">
+                <option value="東京都（島しょ部・八丈島）">東京都（島しょ部・八丈島）</option>
+                <option value="東京都（23区・多摩）" selected>東京都（23区・多摩）</option>
+                <option value="神奈川県">神奈川県</option>
+                <option value="埼玉県">埼玉県</option>
+                <option value="千葉県">千葉県</option>
+                <option value="その他関東">その他関東</option>
+                <option value="北海道・東北">北海道・東北</option>
+                <option value="中部・北陸">中部・北陸</option>
+                <option value="関西">関西</option>
+                <option value="中国・四国">中国・四国</option>
+                <option value="九州・沖縄">九州・沖縄</option>
+                <option value="海外">海外</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-stone-300 mb-1">主な活動エリア・練習場所</label>
+              <input type="text" id="f-activity_area" placeholder="例：都内スタジオ、三根、大賀郷など" class="w-full bg-[#14110f] border border-[#382e27] rounded-lg px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs text-stone-300 mb-1">遠征・移動のフットワーク</label>
+              <select id="f-mobility" class="w-full bg-[#14110f] border border-[#382e27] rounded-lg px-3 py-2 text-sm">
+                <option value="地元・近場メイン">地元・近場メイン</option>
+                <option value="近県なら気軽に行ける">近県なら気軽に行ける</option>
+                <option value="八丈島や全国どこでも遠征OK！">八丈島や全国どこでも遠征OK！</option>
+              </select>
             </div>
           </div>
-        </div>
 
-        <!-- 2. 八丈太鼓スペック -->
-        <div class="bg-white rounded-2xl shadow-sm border border-tobi/15 overflow-hidden">
-          <div class="bg-washiDark/70 px-5 py-3.5 border-b border-tobi/10 flex items-center gap-2">
-            <span class="w-1.5 h-5 rounded-full bg-yamabuki"></span>
-            <h3 class="font-serif font-bold text-base sm:text-lg text-tobi">2. 八丈太鼓スペック</h3>
-          </div>
-          <div class="p-5 sm:p-6 space-y-6">
-            <!-- 使用しているバチ（4項目） -->
+          <!-- ジェンダー・恋愛対象 -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
             <div>
-              <label class="block text-sm font-bold text-kuro mb-2">使用しているバチ（記述式）</label>
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div>
-                  <label class="block text-xs font-medium text-tobi/80 mb-1" for="bachiLength">長さ</label>
-                  <input id="bachiLength" type="text" placeholder="例：40cm" class="w-full px-3.5 py-2.5 rounded-xl border border-tobi/20 bg-washi/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-yamabuki text-sm" />
-                </div>
-                <div>
-                  <label class="block text-xs font-medium text-tobi/80 mb-1" for="bachiThickness">太さ</label>
-                  <input id="bachiThickness" type="text" placeholder="例：2.4cm" class="w-full px-3.5 py-2.5 rounded-xl border border-tobi/20 bg-washi/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-yamabuki text-sm" />
-                </div>
-                <div>
-                  <label class="block text-xs font-medium text-tobi/80 mb-1" for="bachiWeight">重さ</label>
-                  <input id="bachiWeight" type="text" placeholder="例：軽め / 約120g" class="w-full px-3.5 py-2.5 rounded-xl border border-tobi/20 bg-washi/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-yamabuki text-sm" />
-                </div>
-                <div>
-                  <label class="block text-xs font-medium text-tobi/80 mb-1" for="bachiMaterial">材質</label>
-                  <input id="bachiMaterial" type="text" placeholder="例：樫 / ホオ / ヒノキ" class="w-full px-3.5 py-2.5 rounded-xl border border-tobi/20 bg-washi/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-yamabuki text-sm" />
-                </div>
-              </div>
-            </div>
-
-            <!-- 得意な下拍子リズム & パート -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <div>
-                <label class="block text-sm font-bold text-kuro mb-2">得意な下拍子リズム（複数選択）</label>
-                <div class="flex flex-wrap gap-2">
-                  <label class="cursor-pointer">
-                    <input type="checkbox" name="rhythm" value="ゆうきち" class="peer sr-only" checked />
-                    <span class="inline-block px-4 py-2 rounded-xl text-sm font-bold border border-tobi/20 bg-washi/50 peer-checked:bg-yamabuki peer-checked:text-kuro peer-checked:border-yamabuki transition-all">ゆうきち</span>
-                  </label>
-                  <label class="cursor-pointer">
-                    <input type="checkbox" name="rhythm" value="ぼんばたき" class="peer sr-only" />
-                    <span class="inline-block px-4 py-2 rounded-xl text-sm font-bold border border-tobi/20 bg-washi/50 peer-checked:bg-yamabuki peer-checked:text-kuro peer-checked:border-yamabuki transition-all">ぼんばたき</span>
-                  </label>
-                  <label class="cursor-pointer">
-                    <input type="checkbox" name="rhythm" value="とんこ" class="peer sr-only" />
-                    <span class="inline-block px-4 py-2 rounded-xl text-sm font-bold border border-tobi/20 bg-washi/50 peer-checked:bg-yamabuki peer-checked:text-kuro peer-checked:border-yamabuki transition-all">とんこ</span>
-                  </label>
-                  <label class="cursor-pointer">
-                    <input type="checkbox" name="rhythm" value="シャバタキ" class="peer sr-only" />
-                    <span class="inline-block px-4 py-2 rounded-xl text-sm font-bold border border-tobi/20 bg-washi/50 peer-checked:bg-yamabuki peer-checked:text-kuro peer-checked:border-yamabuki transition-all">シャバタキ</span>
-                  </label>
-                </div>
-              </div>
-              <div>
-                <label class="block text-sm font-bold text-kuro mb-2">得意なパート</label>
-                <div class="grid grid-cols-3 gap-2">
-                  <label class="cursor-pointer">
-                    <input type="radio" name="part" value="下拍子派" class="peer sr-only" />
-                    <span class="block text-center py-2 px-2 rounded-xl text-sm font-bold border border-tobi/20 bg-washi/50 peer-checked:bg-tobi peer-checked:text-kogane peer-checked:border-tobi transition-all">下拍子派</span>
-                  </label>
-                  <label class="cursor-pointer">
-                    <input type="radio" name="part" value="上拍子派" class="peer sr-only" />
-                    <span class="block text-center py-2 px-2 rounded-xl text-sm font-bold border border-tobi/20 bg-washi/50 peer-checked:bg-tobi peer-checked:text-kogane peer-checked:border-tobi transition-all">上拍子派</span>
-                  </label>
-                  <label class="cursor-pointer">
-                    <input type="radio" name="part" value="両方" class="peer sr-only" checked />
-                    <span class="block text-center py-2 px-2 rounded-xl text-sm font-bold border border-tobi/20 bg-washi/50 peer-checked:bg-tobi peer-checked:text-kogane peer-checked:border-tobi transition-all">両方</span>
-                  </label>
-                </div>
-              </div>
-            </div>
-
-            <!-- 衣装 -->
-            <div>
-              <label class="block text-sm font-bold text-kuro mb-2">衣装（複数選択可＋その他記述）</label>
-              <div class="flex flex-wrap gap-2 mb-3">
-                <label class="cursor-pointer">
-                  <input type="checkbox" name="costume" value="黄八丈" class="peer sr-only" checked />
-                  <span class="inline-block px-4 py-2 rounded-xl text-sm font-bold border border-tobi/20 bg-washi/50 peer-checked:bg-kuro peer-checked:text-kogane peer-checked:border-kuro transition-all">黄八丈</span>
-                </label>
-                <label class="cursor-pointer">
-                  <input type="checkbox" name="costume" value="半纏" class="peer sr-only" />
-                  <span class="inline-block px-4 py-2 rounded-xl text-sm font-bold border border-tobi/20 bg-washi/50 peer-checked:bg-kuro peer-checked:text-kogane peer-checked:border-kuro transition-all">半纏</span>
-                </label>
-                <label class="cursor-pointer">
-                  <input type="checkbox" name="costume" value="浴衣" class="peer sr-only" />
-                  <span class="inline-block px-4 py-2 rounded-xl text-sm font-bold border border-tobi/20 bg-washi/50 peer-checked:bg-kuro peer-checked:text-kogane peer-checked:border-kuro transition-all">浴衣</span>
-                </label>
-                <label class="cursor-pointer">
-                  <input type="checkbox" name="costume" value="江戸前スタイル" class="peer sr-only" />
-                  <span class="inline-block px-4 py-2 rounded-xl text-sm font-bold border border-tobi/20 bg-washi/50 peer-checked:bg-kuro peer-checked:text-kogane peer-checked:border-kuro transition-all">江戸前スタイル</span>
-                </label>
-              </div>
-              <input
-                id="costumeOther"
-                type="text"
-                placeholder="その他の衣装スタイルがあれば記入（例：鯉口シャツ、オリジナルTシャツなど）"
-                class="w-full px-4 py-2.5 rounded-xl border border-tobi/20 bg-washi/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-yamabuki text-sm"
-              />
-            </div>
-
-            <!-- 演奏スタイル -->
-            <div>
-              <label class="block text-sm font-bold text-kuro mb-1.5" for="playStyle">
-                演奏スタイル（自由記述）
+              <label class="block text-xs text-stone-300 mb-1">性別・性自認</label>
+              <select id="f-gender_identity" class="w-full bg-[#14110f] border border-[#382e27] rounded-lg px-3 py-2 text-sm">
+                <option value="男性">男性</option>
+                <option value="女性">女性</option>
+                <option value="ノンバイナリー / Xジェンダー">ノンバイナリー / Xジェンダー</option>
+                <option value="その他">その他</option>
+                <option value="回答しない">回答しない</option>
+              </select>
+              <label class="inline-flex items-center gap-2 mt-2 text-xs text-stone-400">
+                <input type="checkbox" id="f-show_gender" checked class="accent-[#c89d4c]" /> プロフィールに性別を公開する
               </label>
-              <textarea
-                id="playStyle"
-                rows="3"
-                placeholder="例：序盤はどっしり安定させて、後半にアイコンタクトしながら一気に加速させる掛け合いが好きです！"
-                class="w-full px-4 py-3 rounded-xl border border-tobi/20 bg-washi/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-yamabuki text-sm"
-              ></textarea>
+            </div>
+            <div>
+              <label class="block text-xs text-stone-300 mb-1">マッチングの目的（複数選択可）</label>
+              <div class="flex flex-wrap gap-2 mt-1">
+                <input type="checkbox" id="p-session" value="太鼓セッション・練習仲間" class="hidden chip-check" checked />
+                <label for="p-session" class="cursor-pointer border border-[#382e27] rounded-lg px-3 py-1.5 text-xs">🥁 太鼓セッション・練習仲間</label>
+
+                <input type="checkbox" id="p-romance" value="パートナー・恋愛も意識" class="hidden chip-check" />
+                <label for="p-romance" class="cursor-pointer border border-[#382e27] rounded-lg px-3 py-1.5 text-xs">💛 パートナー・恋愛も意識</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs text-stone-300 mb-1">セッションしたい相手</label>
+              <select id="f-session_target" class="w-full bg-[#14110f] border border-[#382e27] rounded-lg px-3 py-2 text-sm">
+                <option value="性別問わず誰でも歓迎">性別問わず誰でも歓迎</option>
+                <option value="同性と気兼ねなく叩きたい">同性と気兼ねなく叩きたい</option>
+                <option value="異性と掛け合いしたい">異性と掛け合いしたい</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-stone-300 mb-1">恋愛・パートナー対象（該当する場合）</label>
+              <div class="flex flex-wrap gap-1.5 mt-1">
+                <input type="checkbox" id="rt-all" value="性別問わず" class="hidden chip-check" />
+                <label for="rt-all" class="cursor-pointer border border-[#382e27] rounded-lg px-2.5 py-1 text-xs">性別問わず</label>
+                <input type="checkbox" id="rt-m" value="男性" class="hidden chip-check" />
+                <label for="rt-m" class="cursor-pointer border border-[#382e27] rounded-lg px-2.5 py-1 text-xs">男性</label>
+                <input type="checkbox" id="rt-f" value="女性" class="hidden chip-check" />
+                <label for="rt-f" class="cursor-pointer border border-[#382e27] rounded-lg px-2.5 py-1 text-xs">女性</label>
+                <input type="checkbox" id="rt-nb" value="ノンバイナリー等" class="hidden chip-check" />
+                <label for="rt-nb" class="cursor-pointer border border-[#382e27] rounded-lg px-2.5 py-1 text-xs">ノンバイナリー等</label>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- 保存＆次へボタン -->
-        <div class="flex justify-center pt-2">
-          <button
-            type="submit"
-            class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-tobi via-kuro to-tobi hover:from-yamabuki hover:to-kogane hover:text-kuro text-kogane font-extrabold text-base shadow-lg border border-yamabuki/50 transition-all active:scale-95 flex items-center justify-center gap-2"
-          >
-            <span>プロフィールを保存して性格診断へ進む</span>
-            <span>→</span>
-          </button>
+        <!-- バチ・リズム・衣装こだわり -->
+        <div class="card-bg rounded-xl p-5 space-y-4">
+          <h3 class="font-bold text-base gold-text border-b border-[#382e27] pb-2">2. マイバチ・リズム・衣装のこだわり</h3>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <div>
+              <label class="block text-xs text-stone-300 mb-1">バチの長さ</label>
+              <select id="f-bachi_length" class="w-full bg-[#14110f] border border-[#382e27] rounded-lg px-2.5 py-2 text-xs">
+                <option value="短め（36〜38cm）">短め（36〜38cm）</option>
+                <option value="標準（39〜41cm）" selected>標準（39〜41cm）</option>
+                <option value="長め（42cm以上）">長め（42cm以上）</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-stone-300 mb-1">バチの太さ</label>
+              <select id="f-bachi_thickness" class="w-full bg-[#14110f] border border-[#382e27] rounded-lg px-2.5 py-2 text-xs">
+                <option value="細め（〜2.2cm）">細め（〜2.2cm）</option>
+                <option value="標準（2.3〜2.5cm）" selected>標準（2.3〜2.5cm）</option>
+                <option value="極太（2.6cm以上）">極太（2.6cm以上）</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-stone-300 mb-1">バチの重さ</label>
+              <select id="f-bachi_weight" class="w-full bg-[#14110f] border border-[#382e27] rounded-lg px-2.5 py-2 text-xs">
+                <option value="軽め・スピード重視">軽め・スピード重視</option>
+                <option value="バランス型" selected>バランス型</option>
+                <option value="重め・一打入魂">重め・一打入魂</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-stone-300 mb-1">バチの材質</label>
+              <select id="f-bachi_material" class="w-full bg-[#14110f] border border-[#382e27] rounded-lg px-2.5 py-2 text-xs">
+                <option value="ヒノキ">ヒノキ</option>
+                <option value="ホオ（朴）">ホオ（朴）</option>
+                <option value="カシ（樫）">カシ（樫）</option>
+                <option value="タモ・ケヤキ">タモ・ケヤキ</option>
+                <option value="その他・マイバチ制作中">その他・マイバチ制作中</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs text-stone-300 mb-1.5">好きなリズム・得意パート</label>
+            <div class="flex flex-wrap gap-2">
+              <input type="checkbox" id="r-1" value="ユウキチ（勇吉）" class="hidden chip-check" />
+              <label for="r-1" class="cursor-pointer border border-[#382e27] rounded-lg px-3 py-1 text-xs">ユウキチ（勇吉）</label>
+              <input type="checkbox" id="r-2" value="ホンバタキ（本叩き）" class="hidden chip-check" />
+              <label for="r-2" class="cursor-pointer border border-[#382e27] rounded-lg px-3 py-1 text-xs">ホンバタキ（本叩き）</label>
+              <input type="checkbox" id="r-3" value="シャギリ" class="hidden chip-check" />
+              <label for="r-3" class="cursor-pointer border border-[#382e27] rounded-lg px-3 py-1 text-xs">シャギリ</label>
+              <input type="checkbox" id="r-4" value="下拍子（土台・リズムキープ）" class="hidden chip-check" />
+              <label for="r-4" class="cursor-pointer border border-[#382e27] rounded-lg px-3 py-1 text-xs">下拍子（土台・リズムキープ）</label>
+              <input type="checkbox" id="r-5" value="上拍子（即興・ソロ回し）" class="hidden chip-check" />
+              <label for="r-5" class="cursor-pointer border border-[#382e27] rounded-lg px-3 py-1 text-xs">上拍子（即興・ソロ回し）</label>
+              <input type="checkbox" id="r-6" value="唄・囃子" class="hidden chip-check" />
+              <label for="r-6" class="cursor-pointer border border-[#382e27] rounded-lg px-3 py-1 text-xs">唄・囃子</label>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs text-stone-300 mb-1.5">好きな衣装スタイル</label>
+            <div class="flex flex-wrap gap-2 mb-2">
+              <input type="checkbox" id="c-1" value="黄八丈（正統派）" class="hidden chip-check" />
+              <label for="c-1" class="cursor-pointer border border-[#382e27] rounded-lg px-3 py-1 text-xs">黄八丈（正統派）</label>
+              <input type="checkbox" id="c-2" value="浴衣・着流し" class="hidden chip-check" />
+              <label for="c-2" class="cursor-pointer border border-[#382e27] rounded-lg px-3 py-1 text-xs">浴衣・着流し</label>
+              <input type="checkbox" id="c-3" value="法被（はっぴ）・半纏" class="hidden chip-check" />
+              <label for="c-3" class="cursor-pointer border border-[#382e27] rounded-lg px-3 py-1 text-xs">法被（はっぴ）・半纏</label>
+              <input type="checkbox" id="c-4" value="腹掛け・股引・サラシ" class="hidden chip-check" />
+              <label for="c-4" class="cursor-pointer border border-[#382e27] rounded-lg px-3 py-1 text-xs">腹掛け・股引・サラシ</label>
+              <input type="checkbox" id="c-5" value="Tシャツ・動きやすい練習着" class="hidden chip-check" />
+              <label for="c-5" class="cursor-pointer border border-[#382e27] rounded-lg px-3 py-1 text-xs">Tシャツ・動きやすい練習着</label>
+            </div>
+            <input type="text" id="f-costume_other" placeholder="その他の衣装こだわり（自由記入：例 帯の結び方、地下足袋派など）" class="w-full bg-[#14110f] border border-[#382e27] rounded-lg px-3 py-2 text-xs" />
+          </div>
+
+          <div>
+            <label class="block text-xs text-stone-300 mb-1">プレイスタイル・自己紹介</label>
+            <textarea id="f-play_style" rows="3" placeholder="例：下拍子でどっしり支えるのが好きです！上拍子で自由に暴れてくれる人と叩きたいです。" class="w-full bg-[#14110f] border border-[#382e27] rounded-lg px-3 py-2 text-sm"></textarea>
+          </div>
         </div>
+
+        <!-- AI性格診断セクション -->
+        <div class="card-bg rounded-xl p-5 border gold-border space-y-3">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <h3 class="font-bold text-base gold-text">3. Gemini AI 八丈太鼓・打ち手性格診断</h3>
+              <p class="text-xs text-stone-400">入力したバチ・リズム・スタイルの情報から、AI師範があなたの打ち手タイプと相性を診断します。</p>
+            </div>
+            <button type="button" onclick="runDiagnosis()" id="btn-diagnose" class="bg-[#2e241d] border gold-border gold-text px-4 py-2 rounded-lg text-xs font-bold hover:bg-[#3d2f26] transition whitespace-nowrap">
+              ✨ AIで性格診断を実行する
+            </button>
+          </div>
+
+          <div id="diagnosis-box" class="hidden bg-[#14110f] rounded-lg p-4 border border-[#382e27] space-y-2">
+            <div class="text-xs text-stone-400">あなたの打ち手タイプ：</div>
+            <div id="diag-type" class="text-lg font-bold gold-text"></div>
+            <div id="diag-catch" class="text-xs font-bold text-amber-200"></div>
+            <p id="diag-analysis" class="text-xs text-stone-300 leading-relaxed pt-1"></p>
+            <div class="pt-2 border-t border-[#29221e]">
+              <span class="text-xs font-bold gold-text">相性最高のパートナー：</span>
+              <span id="diag-partner" class="text-xs text-stone-300"></span>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" id="btn-save" class="w-full gold-bg py-3.5 rounded-xl font-bold text-base hover:opacity-90 transition shadow-lg">
+          💾 プロフィールと診断結果を保存して公開する
+        </button>
       </form>
     </section>
-
-    <!-- =======================================================
-         画面2：八丈太鼓・性格診断（Gemini API連携）
-         ======================================================= -->
-    <section id="view-diagnosis" class="hidden animate-fade-in space-y-6">
-      <div class="rounded-2xl kihachijo-plaid text-washi p-5 sm:p-6 shadow-lg border border-yamabuki/40">
-        <span class="inline-block px-2.5 py-0.5 rounded-full bg-yamabuki/20 border border-kogane/40 text-kogane text-xs font-bold mb-2">
-          Gemini AI 分析エンジン
-        </span>
-        <h2 class="font-serif text-xl sm:text-2xl font-extrabold text-washi">
-          八丈太鼓・性格＆恋愛傾向診断
-        </h2>
-        <p class="text-xs sm:text-sm text-washi/80 mt-1">
-          太鼓の叩き方には人柄がモロに出ます。5つの質問とあなたのバチ・演奏スタイルから、AIが固有のタイプを診断します。
-        </p>
-      </div>
-
-      <!-- 質問カード一覧 -->
-      <div id="quiz-container" class="space-y-4">
-        <!-- JSで5問をレンダリング -->
-      </div>
-
-      <!-- 診断実行ボタン -->
-      <div class="flex flex-col items-center gap-3 pt-2">
-        <button
-          id="run-diagnosis-btn"
-          type="button"
-          onclick="runAIDiagnosis()"
-          class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-yamabuki to-kogane hover:brightness-105 text-kuro font-extrabold text-base shadow-lg transition-all active:scale-95 flex items-center justify-center gap-2"
-        >
-          <span>🥁 AIで八丈太鼓タイプを診断する</span>
-        </button>
-        <p class="text-xs text-tobi/70">
-          ※ プロフィール（バチの材質・リズム・演奏スタイル）も一緒にAIへ送信して分析します
-        </p>
-      </div>
-
-      <!-- ローディング演出 -->
-      <div id="diagnosis-loading" class="hidden bg-white rounded-2xl p-8 text-center shadow-md border border-yamabuki/40 space-y-4">
-        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-kuro text-kogane text-3xl animate-taiko shadow-md">
-          🥁
-        </div>
-        <div>
-          <p class="font-serif font-bold text-lg text-tobi">ドンドンカッカ… AIがあなたのバチ捌きを解析中</p>
-          <p class="text-xs text-tobi/70 mt-1">Gemini API が演奏傾向と恋愛タイプを書き起こしています</p>
-        </div>
-      </div>
-
-      <!-- 診断結果表示エリア -->
-      <div id="diagnosis-result" class="hidden animate-fade-in">
-        <!-- JSでリッチな診断結果カードをレンダリング -->
-      </div>
-    </section>
-
-    <!-- =======================================================
-         画面3：マッチング相手一覧
-         ======================================================= -->
-    <section id="view-matching" class="hidden animate-fade-in space-y-6">
-      <!-- フィルターバー -->
-      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-tobi/15 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="font-serif font-bold text-lg text-tobi flex items-center gap-2">
-            <span>🔥</span>
-            <span>おすすめの八丈太鼓パートナー</span>
-          </h2>
-          <span id="match-count-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-yamabuki/20 text-tobi">
-            8名表示中
-          </span>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div>
-            <label class="block text-[11px] font-bold text-tobi/70 mb-1">エリアで絞り込み</label>
-            <select id="filter-area" onchange="renderMatchList()" class="w-full px-3 py-2.5 rounded-xl border border-tobi/20 bg-washi/60 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-yamabuki">
-              <option value="all">すべて</option>
-              <option value="東京都（八丈島）">東京都（八丈島）</option>
-              <option value="東京都（本土）">東京都（本土）</option>
-              <option value="関東圏">関東圏（東京・神奈川・千葉・埼玉）</option>
-              <option value="その他">その他（関西・全国など）</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold text-tobi/70 mb-1">目的で絞り込み</label>
-            <select id="filter-purpose" onchange="renderMatchList()" class="w-full px-3 py-2.5 rounded-xl border border-tobi/20 bg-washi/60 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-yamabuki">
-              <option value="all">すべて</option>
-              <option value="🥁 ガチ練習・セッション仲間">🥁 セッション</option>
-              <option value="🍻 太鼓トーク・飲み仲間">🍻 飲み仲間</option>
-              <option value="💛 恋活・婚活">💛 恋活・婚活</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold text-tobi/70 mb-1">得意リズムで絞り込み</label>
-            <select id="filter-rhythm" onchange="renderMatchList()" class="w-full px-3 py-2.5 rounded-xl border border-tobi/20 bg-washi/60 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-yamabuki">
-              <option value="all">すべて</option>
-              <option value="ゆうきち">ゆうきち</option>
-              <option value="ぼんばたき">ぼんばたき</option>
-              <option value="とんこ">とんこ</option>
-              <option value="シャバタキ">シャバタキ</option>
-            </select>
-          </div>
-        </div>
-      </div>
-
-      <!-- ユーザーカードグリッド -->
-      <div id="match-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <!-- JSでモックユーザーをレンダリング -->
-      </div>
-    </section>
-
   </main>
 
-  <!-- フッター -->
-  <footer class="mt-auto border-t border-tobi/10 bg-washiDark/50 py-5 text-center text-xs text-tobi/70">
-    <p class="font-serif font-bold text-tobi">八丈太鼓やろうぜ！ — match.hachijotaiko.tokyo (Prototype)</p>
-    <p class="mt-1">Powered by Cloudflare Workers / D1 / Gemini AI 構想プロトタイプ</p>
-  </footer>
-
-  <!-- =========================================================
-       モーダル：アプローチ成立＆挨拶メッセージ送信デモ
-       ========================================================= -->
-  <div id="approach-modal" class="hidden fixed inset-0 z-50 bg-kuro/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-washi rounded-2xl max-w-md w-full shadow-2xl border-2 border-yamabuki overflow-hidden animate-fade-in">
-      <div class="kihachijo-plaid text-washi p-5 text-center relative">
-        <button type="button" onclick="closeModal('approach-modal')" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-washi/15 hover:bg-washi/30 text-washi flex items-center justify-center font-bold">✕</button>
-        <div id="approach-modal-emoji" class="text-4xl mb-2">🥁</div>
-        <h3 id="approach-modal-title" class="font-serif font-extrabold text-xl text-kogane">アプローチを送りました！</h3>
-        <p id="approach-modal-subtitle" class="text-xs text-washi/80 mt-1"></p>
-      </div>
-      <div class="p-5 space-y-4">
-        <p class="text-sm text-kuro font-medium">
-          ひとこと挨拶メッセージを添えると、返信率がグッと上がります！
-        </p>
-        <div class="flex flex-wrap gap-1.5">
-          <button type="button" onclick="setQuickMsg('今度ぜひスタジオで下拍子お願いします！')" class="text-xs px-2.5 py-1.5 rounded-lg bg-yamabuki/15 hover:bg-yamabuki/30 text-tobi font-bold transition-all">
-            + 下拍子お願いしたい！
-          </button>
-          <button type="button" onclick="setQuickMsg('バチの材質や衣装の好みが似ていて気になりました！')" class="text-xs px-2.5 py-1.5 rounded-lg bg-yamabuki/15 hover:bg-yamabuki/30 text-tobi font-bold transition-all">
-            + バチ・衣装が気になる
-          </button>
-          <button type="button" onclick="setQuickMsg('八丈太鼓トークしながら飲みに行きませんか？')" class="text-xs px-2.5 py-1.5 rounded-lg bg-yamabuki/15 hover:bg-yamabuki/30 text-tobi font-bold transition-all">
-            + 太鼓トークで飲みたい
-          </button>
-        </div>
-        <textarea id="approach-message-input" rows="3" placeholder="挨拶メッセージを入力..." class="w-full px-3.5 py-2.5 rounded-xl border border-tobi/20 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-yamabuki"></textarea>
-        <div class="flex gap-2">
-          <button type="button" onclick="closeModal('approach-modal')" class="flex-1 py-3 rounded-xl border border-tobi/20 text-tobi font-bold text-sm hover:bg-washiDark">
-            あとで送る
-          </button>
-          <button type="button" onclick="sendGreetingMessage()" class="flex-1 py-3 rounded-xl bg-kuro hover:bg-tobi text-kogane font-extrabold text-sm shadow-md">
-            メッセージを送信
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       モーダル：AI二人の相性占い
-       ========================================================= -->
-  <div id="ai-compat-modal" class="hidden fixed inset-0 z-50 bg-kuro/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-washi rounded-2xl max-w-lg w-full max-h-[88vh] flex flex-col shadow-2xl border-2 border-yamabuki overflow-hidden animate-fade-in">
-      <div class="kihachijo-plaid text-washi p-5 flex items-center justify-between">
-        <div>
-          <span class="text-[11px] font-bold text-kogane tracking-wider">✨ Gemini AI 相性リーディング</span>
-          <h3 id="ai-compat-title" class="font-serif font-extrabold text-lg sm:text-xl text-washi mt-0.5">二人の掛け合い＆相性占い</h3>
-        </div>
-        <button type="button" onclick="closeModal('ai-compat-modal')" class="w-8 h-8 rounded-full bg-washi/15 hover:bg-washi/30 text-washi flex items-center justify-center font-bold">✕</button>
-      </div>
-      <div id="ai-compat-body" class="p-5 overflow-y-auto space-y-4">
-        <!-- JSでローディングまたは結果を表示 -->
-      </div>
-    </div>
-  </div>
-
-  <!-- トースト通知コンテナ -->
-  <div id="toast-container" class="fixed bottom-5 right-4 left-4 sm:left-auto sm:w-80 z-50 flex flex-col gap-2 pointer-events-none"></div>
-
-  <!-- =========================================================
-       アプリケーションロジック（JavaScript）
-       ========================================================= -->
   <script>
-    // =========================================================
-    // 1. アプリ状態管理 & 定数定義
-    // =========================================================
-    const apiKey = ""; // Canvasランタイムが自動でAPIキーを注入します
+    let currentUser = null;
+    let allUsers = [];
+    let myLikes = [];
+    let currentDiagnosis = null;
+    let currentFilter = 'all';
 
-    const state = {
-      isLoggedIn: false,
-      activeTab: 'profile',
-      profile: {
-        nickname: 'ゲスト打ち手',
-        region: '東京都（本土・23区/多摩）',
-        practiceArea: '都内スタジオ',
-        footwork: '関東圏なら行ける',
-        gender: '男性',
-        genderOther: '',
-        genderPublic: true,
-        purposes: ['🥁 ガチ練習・セッション仲間', '🍻 太鼓トーク・飲み仲間'],
-        sessionTarget: '性別を問わない',
-        romanceTargets: ['女性'],
-        bachi: {
-          length: '40cm',
-          thickness: '2.4cm',
-          weight: 'やや重め',
-          material: '樫（かし）',
-        },
-        rhythms: ['ゆうきち'],
-        part: '両方',
-        costumes: ['黄八丈'],
-        costumeOther: '',
-        playStyle: '序盤はどっしり安定させて、後半に一気に加速させる掛け合いが好きです！',
-      },
-      quizAnswers: { 1: null, 2: null, 3: null, 4: null, 5: null },
-      diagnosisResult: null,
-      approaches: {}, // { userId: { session: bool, romance: bool } }
-      currentApproachTarget: null,
-    };
+    async function init() {
+      const meRes = await fetch('/api/me');
+      const meData = await meRes.json();
+      const authArea = document.getElementById('auth-area');
 
-    // 性格診断の5つの質問
-    const QUIZ_QUESTIONS = [
-      {
-        id: 1,
-        question: '相手のテンポが急に速くなったら？',
-        optionA: { label: 'A', text: '焦らずどっしり元のテンポに引き戻す', trait: 'stability' },
-        optionB: { label: 'B', text: 'ニヤリとして一緒にぶち上げる', trait: 'improv' },
-      },
-      {
-        id: 2,
-        question: '初めて組む相手との1曲目は？',
-        optionA: { label: 'A', text: 'まずは相手の様子を見て合わせる', trait: 'stability' },
-        optionB: { label: 'B', text: '自分の色を出して引っ張っていく', trait: 'improv' },
-      },
-      {
-        id: 3,
-        question: '練習や本番で一番テンションが上がる瞬間は？',
-        optionA: { label: 'A', text: 'リズムがピタッと重なってトランス状態になった時', trait: 'craft' },
-        optionB: { label: 'B', text: '観客や仲間と目を合わせて笑い合った時', trait: 'festival' },
-      },
-      {
-        id: 4,
-        question: '衣装やバチへのこだわりは？',
-        optionA: { label: 'A', text: '実用性・叩きやすさ最優先', trait: 'stability' },
-        optionB: { label: 'B', text: '見た目や伝統の粋（いき）を大事にしたい', trait: 'craft' },
-      },
-      {
-        id: 5,
-        question: '休日の理想の過ごし方は？',
-        optionA: { label: 'A', text: 'スタジオにこもって黙々と打ち込む', trait: 'craft' },
-        optionB: { label: 'B', text: 'みんなでワイワイイベントや飲み会へ', trait: 'festival' },
-      },
-    ];
+      if (meData.loggedIn) {
+        currentUser = meData;
+        authArea.innerHTML = `
+          <span class="text-xs text-stone-300 hidden sm:inline">${meData.profile?.nickname || meData.auth.name} さん</span>
+          <a href="/api/auth/logout" class="text-xs border border-[#382e27] px-3 py-1.5 rounded-lg text-stone-300 hover:bg-[#29221e]">ログアウト</a>
+        `;
+        document.getElementById('profile-form').classList.remove('hidden');
+        fillProfileForm(meData.profile, meData.auth);
+      } else {
+        authArea.innerHTML = `
+          <a href="/api/auth/login" class="gold-bg text-xs font-bold px-3.5 py-2 rounded-lg">Googleログイン</a>
+        `;
+        document.getElementById('login-banner').classList.remove('hidden');
+        document.getElementById('profile-login-required').classList.remove('hidden');
+      }
 
-    // 多様なモックユーザーデータ（8名）
-    const MOCK_USERS = [
-      {
-        id: 'u1',
-        nickname: '大賀郷のケンタ',
-        gender: '男性',
-        genderPublic: true,
-        region: '東京都（八丈島）',
-        practiceArea: '八丈島・大賀郷公民館',
-        footwork: '八丈島・本土へ遠征あり',
-        purposes: ['🥁 ガチ練習・セッション仲間', '🍻 太鼓トーク・飲み仲間', '💛 恋活・婚活'],
-        typeName: '鉄壁の土台・ゆうきち職人',
-        part: '下拍子派',
-        rhythms: ['ゆうきち', 'ぼんばたき'],
-        bachi: { length: '42cm', thickness: '2.5cm', weight: '重め（150g）', material: '樫' },
-        costumes: ['黄八丈', '半纏'],
-        playStyle: 'どんな暴れ馬な上拍子でも絶対にブレない下拍子を刻みます。島に来たら一緒に叩いて島焼酎飲みましょう！',
-        stats: { stability: 95, improv: 55, festival: 80, craft: 90 },
-        avatarColor: '#D99B26',
-        avatarEmoji: '🌊',
-      },
-      {
-        id: 'u2',
-        nickname: 'アヤカ＠黄八丈推し',
-        gender: '女性',
-        genderPublic: true,
-        region: '東京都（本土・23区/多摩）',
-        practiceArea: '新宿・渋谷の和太鼓スタジオ',
-        footwork: '関東圏なら行ける',
-        purposes: ['🥁 ガチ練習・セッション仲間', '💛 恋活・婚活'],
-        typeName: '変幻自在のアドリブ・スナイパー',
-        part: '上拍子派',
-        rhythms: ['とんこ', 'ゆうきち'],
-        bachi: { length: '38cm', thickness: '2.1cm', weight: '軽め（95g）', material: 'ホオ' },
-        costumes: ['黄八丈', '浴衣'],
-        playStyle: '相手の目を見ながら、間合いを縫ってトリッキーな上拍子を入れるのが大好き。粋な着こなしも研究中です！',
-        stats: { stability: 65, improv: 94, festival: 85, craft: 88 },
-        avatarColor: '#4A2C1D',
-        avatarEmoji: '👘',
-      },
-      {
-        id: 'u3',
-        nickname: 'ソラ（シャバタキ沼）',
-        gender: 'ノンバイナリー・Xジェンダー',
-        genderPublic: true,
-        region: '神奈川県',
-        practiceArea: '横浜・川崎エリア',
-        footwork: '関東圏なら行ける',
-        purposes: ['🥁 ガチ練習・セッション仲間', '🍻 太鼓トーク・飲み仲間'],
-        typeName: 'トランス没入型・グルーヴ探求者',
-        part: '両方',
-        rhythms: ['シャバタキ', 'とんこ'],
-        bachi: { length: '40cm', thickness: '2.3cm', weight: '普通（115g）', material: 'ヒノキ' },
-        costumes: ['江戸前スタイル', '半纏'],
-        playStyle: 'シャバタキの独特のうねりにハマってます。性別や経歴関係なく、音で会話できる仲間と長く叩きたいです。',
-        stats: { stability: 82, improv: 86, festival: 60, craft: 96 },
-        avatarColor: '#181512',
-        avatarEmoji: '⚡',
-      },
-      {
-        id: 'u4',
-        nickname: 'ミホ＠週末ドラマー',
-        gender: '女性',
-        genderPublic: true,
-        region: '埼玉県',
-        practiceArea: '大宮・浦和、たまに都内',
-        footwork: '八丈島・本土へ遠征あり',
-        purposes: ['🥁 ガチ練習・セッション仲間', '🍻 太鼓トーク・飲み仲間', '💛 恋活・婚活'],
-        typeName: '爆速フルスロットル・お祭り番長',
-        part: '両方',
-        rhythms: ['ぼんばたき', 'ゆうきち'],
-        bachi: { length: '39cm', thickness: '2.2cm', weight: '軽め（105g）', material: 'ホオ' },
-        costumes: ['半纏', '浴衣'],
-        playStyle: '後半にかけてBPMが爆上がりする展開が最高に燃えます！笑顔と掛け声で会場を巻き込むのがモットーです。',
-        stats: { stability: 70, improv: 90, festival: 98, craft: 65 },
-        avatarColor: '#B87333',
-        avatarEmoji: '🔥',
-      },
-      {
-        id: 'u5',
-        nickname: 'タクヤ（江戸前派）',
-        gender: '男性',
-        genderPublic: true,
-        region: '千葉県',
-        practiceArea: '船橋・浅草周辺',
-        footwork: '関東圏なら行ける',
-        purposes: ['🥁 ガチ練習・セッション仲間', '💛 恋活・婚活'],
-        typeName: '粋な江戸前・美学マスター',
-        part: '上拍子派',
-        rhythms: ['ゆうきち', 'シャバタキ'],
-        bachi: { length: '41cm', thickness: '2.4cm', weight: '重め（140g）', material: '樫' },
-        costumes: ['江戸前スタイル', '黄八丈'],
-        playStyle: 'バチを振る軌道と立ち姿の美しさに命をかけてます。しっかりした下拍子の方の胸を借りたいです！',
-        stats: { stability: 78, improv: 88, festival: 75, craft: 95 },
-        avatarColor: '#6B3E26',
-        avatarEmoji: '🏮',
-      },
-      {
-        id: 'u6',
-        nickname: 'ナナミ＠島移住3年目',
-        gender: '女性',
-        genderPublic: true,
-        region: '東京都（八丈島）',
-        practiceArea: '八丈島・三根地区',
-        footwork: '地元・近場メイン',
-        purposes: ['🍻 太鼓トーク・飲み仲間', '💛 恋活・婚活'],
-        typeName: '潮風ハーモニー・癒やしの打ち手',
-        part: '下拍子派',
-        rhythms: ['ゆうきち', 'とんこ'],
-        bachi: { length: '38cm', thickness: '2.2cm', weight: '普通（110g）', material: 'ヒノキ' },
-        costumes: ['黄八丈', '浴衣'],
-        playStyle: '八丈太鼓に惚れて島に移住しました！ゆったり心地よい揺らぎのある下拍子を目指しています。',
-        stats: { stability: 90, improv: 60, festival: 82, craft: 78 },
-        avatarColor: '#D99B26',
-        avatarEmoji: '🌺',
-      },
-      {
-        id: 'u7',
-        nickname: 'リョウ＠浪速の太鼓好き',
-        gender: '男性',
-        genderPublic: false,
-        region: '大阪府',
-        practiceArea: '大阪市内・オンライン練習会',
-        footwork: '八丈島・本土へ遠征あり',
-        purposes: ['🥁 ガチ練習・セッション仲間', '🍻 太鼓トーク・飲み仲間'],
-        typeName: '情熱の越境・遠征アタッカー',
-        part: '両方',
-        rhythms: ['ぼんばたき', 'とんこ', 'シャバタキ'],
-        bachi: { length: '40cm', thickness: '2.4cm', weight: 'やや重め（130g）', material: '樫' },
-        costumes: ['半纏'],
-        playStyle: '関西で八丈太鼓仲間を探しつつ、月1で東京や八丈島へ遠征してます！まずはオンラインでバチ談義も歓迎。',
-        stats: { stability: 80, improv: 85, festival: 92, craft: 80 },
-        avatarColor: '#3B2820',
-        avatarEmoji: '🚄',
-      },
-      {
-        id: 'u8',
-        nickname: 'ユウキ（音色マニア）',
-        gender: 'ノンバイナリー・Xジェンダー',
-        genderPublic: true,
-        region: '東京都（本土・23区/多摩）',
-        practiceArea: '吉祥寺・下北沢スタジオ',
-        footwork: '地元・近場メイン',
-        purposes: ['🥁 ガチ練習・セッション仲間', '💛 恋活・婚活'],
-        typeName: '繊細なる倍音・クラフトマン',
-        part: '下拍子派',
-        rhythms: ['ゆうきち', 'ぼんばたき', 'シャバタキ'],
-        bachi: { length: '41cm', thickness: '2.3cm', weight: '普通（120g）', material: 'カエデ' },
-        costumes: ['黄八丈', '江戸前スタイル'],
-        playStyle: '自作バチを削るほど音色にこだわっています。静かな入りから徐々に熱を帯びる大人のセッションが理想です。',
-        stats: { stability: 92, improv: 72, festival: 58, craft: 99 },
-        avatarColor: '#8C5A2B',
-        avatarEmoji: '🪵',
-      },
-    ];
+      await loadUsers();
+    }
 
-    // =========================================================
-    // 2. 初期化 & タブ切り替え・Googleログインデモ
-    // =========================================================
-    window.addEventListener('DOMContentLoaded', () => {
-      renderQuizQuestions();
-      switchTab('profile');
-      renderMatchList();
-    });
+    function fillProfileForm(p, auth) {
+      if (!p) {
+        document.getElementById('f-nickname').value = auth.name || '';
+        return;
+      }
+      document.getElementById('f-nickname').value = p.nickname || '';
+      document.getElementById('f-region').value = p.region || '東京都（23区・多摩）';
+      document.getElementById('f-activity_area').value = p.activity_area || '';
+      document.getElementById('f-mobility').value = p.mobility || '地元・近場メイン';
+      document.getElementById('f-gender_identity').value = p.gender_identity || '回答しない';
+      document.getElementById('f-show_gender').checked = p.show_gender === 1;
+      document.getElementById('f-session_target').value = p.session_target || '性別問わず誰でも歓迎';
+      document.getElementById('f-bachi_length').value = p.bachi_length || '標準（39〜41cm）';
+      document.getElementById('f-bachi_thickness').value = p.bachi_thickness || '標準（2.3〜2.5cm）';
+      document.getElementById('f-bachi_weight').value = p.bachi_weight || 'バランス型';
+      document.getElementById('f-bachi_material').value = p.bachi_material || 'ヒノキ';
+      document.getElementById('f-costume_other').value = p.costume_other || '';
+      document.getElementById('f-play_style').value = p.play_style || '';
 
-    function switchTab(tabName) {
-      state.activeTab = tabName;
-      ['profile', 'diagnosis', 'matching'].forEach((t) => {
-        const view = document.getElementById(`view-${t}`);
-        const btn = document.getElementById(`tab-btn-${t}`);
-        const badge = btn.querySelector('span:first-child');
-        if (t === tabName) {
-          view.classList.remove('hidden');
-          btn.classList.add('bg-kuro', 'text-kogane', 'shadow-sm');
-          btn.classList.remove('text-tobi', 'hover:bg-washiDark');
-          badge.classList.add('bg-kogane', 'text-kuro');
-          badge.classList.remove('bg-tobi/15', 'text-tobi');
+      setCheckboxes(['p-session', 'p-romance'], JSON.parse(p.purposes || '[]'));
+      setCheckboxes(['rt-all', 'rt-m', 'rt-f', 'rt-nb'], JSON.parse(p.romance_targets || '[]'));
+      setCheckboxes(['r-1', 'r-2', 'r-3', 'r-4', 'r-5', 'r-6'], JSON.parse(p.rhythms || '[]'));
+      setCheckboxes(['c-1', 'c-2', 'c-3', 'c-4', 'c-5'], JSON.parse(p.costumes || '[]'));
+
+      if (p.diagnosis_json) {
+        try {
+          currentDiagnosis = JSON.parse(p.diagnosis_json);
+          renderDiagnosis(currentDiagnosis);
+        } catch {}
+      }
+    }
+
+    function setCheckboxes(ids, values) {
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.checked = values.includes(el.value);
+      });
+    }
+
+    function getCheckedValues(ids) {
+      return ids.map(id => document.getElementById(id)).filter(el => el && el.checked).map(el => el.value);
+    }
+
+    function collectFormData() {
+      return {
+        nickname: document.getElementById('f-nickname').value,
+        region: document.getElementById('f-region').value,
+        activity_area: document.getElementById('f-activity_area').value,
+        mobility: document.getElementById('f-mobility').value,
+        gender_identity: document.getElementById('f-gender_identity').value,
+        show_gender: document.getElementById('f-show_gender').checked,
+        purposes: getCheckedValues(['p-session', 'p-romance']),
+        session_target: document.getElementById('f-session_target').value,
+        romance_targets: getCheckedValues(['rt-all', 'rt-m', 'rt-f', 'rt-nb']),
+        bachi_length: document.getElementById('f-bachi_length').value,
+        bachi_thickness: document.getElementById('f-bachi_thickness').value,
+        bachi_weight: document.getElementById('f-bachi_weight').value,
+        bachi_material: document.getElementById('f-bachi_material').value,
+        rhythms: getCheckedValues(['r-1', 'r-2', 'r-3', 'r-4', 'r-5', 'r-6']),
+        costumes: getCheckedValues(['c-1', 'c-2', 'c-3', 'c-4', 'c-5']),
+        costume_other: document.getElementById('f-costume_other').value,
+        play_style: document.getElementById('f-play_style').value,
+        diagnosis_type: currentDiagnosis?.type_name || '',
+        diagnosis_json: currentDiagnosis
+      };
+    }
+
+    async function runDiagnosis() {
+      const btn = document.getElementById('btn-diagnose');
+      btn.disabled = true;
+      btn.textContent = '🥁 AI師範が診断中...（数秒お待ちください）';
+      try {
+        const res = await fetch('/api/diagnose', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(collectFormData())
+        });
+        const data = await res.json();
+        if (data.ok) {
+          currentDiagnosis = data.result;
+          renderDiagnosis(currentDiagnosis);
         } else {
-          view.classList.add('hidden');
-          btn.classList.remove('bg-kuro', 'text-kogane', 'shadow-sm');
-          btn.classList.add('text-tobi', 'hover:bg-washiDark');
-          badge.classList.remove('bg-kogane', 'text-kuro');
-          badge.classList.add('bg-tobi/15', 'text-tobi');
+          alert('診断エラー: ' + (data.error || '不明なエラー'));
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '✨ AIで性格診断を再実行する';
+      }
+    }
+
+    function renderDiagnosis(d) {
+      document.getElementById('diagnosis-box').classList.remove('hidden');
+      document.getElementById('diag-type').textContent = d.type_name;
+      document.getElementById('diag-catch').textContent = '「' + d.catchphrase + '」';
+      document.getElementById('diag-analysis').textContent = d.analysis;
+      document.getElementById('diag-partner').textContent = d.best_partner;
+    }
+
+    async function saveProfile(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btn-save');
+      btn.disabled = true;
+      btn.textContent = '保存中...';
+      try {
+        const res = await fetch('/api/profile', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(collectFormData())
+        });
+        if (res.ok) {
+          alert('プロフィールを保存しました！');
+          await loadUsers();
+          switchTab('discover');
+        } else {
+          alert('保存に失敗しました');
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '💾 プロフィールと診断結果を保存して公開する';
+      }
+    }
+
+    async function loadUsers() {
+      const res = await fetch('/api/users');
+      const data = await res.json();
+      allUsers = data.users || [];
+      myLikes = data.myLikes || [];
+      renderUsers();
+    }
+
+    function filterUsers(type) {
+      currentFilter = type;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.filter === type) {
+          btn.className = 'filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-[#c89d4c] text-[#14110f]';
+        } else {
+          btn.className = 'filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-[#29221e] text-stone-300 border border-[#382e27]';
         }
       });
-
-      if (tabName === 'matching') {
-        collectProfileFromForm(false);
-        renderMatchList();
-      }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderUsers();
     }
 
-    function toggleGoogleAuth() {
-      state.isLoggedIn = !state.isLoggedIn;
-      const btn = document.getElementById('google-auth-btn');
-      const icon = document.getElementById('google-auth-icon');
-      const label = document.getElementById('google-auth-label');
-
-      if (state.isLoggedIn) {
-        btn.classList.remove('bg-washi', 'text-kuro');
-        btn.classList.add('bg-tobi', 'text-kogane', 'border-kogane');
-        icon.innerHTML = `<span class="w-5 h-5 rounded-full bg-kogane text-kuro flex items-center justify-center text-[11px] font-black">G</span>`;
-        label.textContent = 'ログイン中 (demo@gmail.com)';
-        showToast('Googleアカウントでログインしました（デモ）', 'success');
-      } else {
-        btn.classList.add('bg-washi', 'text-kuro');
-        btn.classList.remove('bg-tobi', 'text-kogane', 'border-kogane');
-        icon.innerHTML = `
-          <svg class="w-4 h-4" viewBox="0 0 24 24">
-            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
-            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
-            <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
-            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
-          </svg>`;
-        label.textContent = 'Googleでログイン（デモ）';
-        showToast('ログアウトしました', 'info');
-      }
-    }
-
-    // =========================================================
-    // 3. 画面1：プロフィール入力ロジック
-    // =========================================================
-    function toggleOtherGender() {
-      const selected = document.querySelector('input[name="gender"]:checked')?.value;
-      const otherInput = document.getElementById('genderOther');
-      if (selected === 'その他') {
-        otherInput.classList.remove('hidden');
-      } else {
-        otherInput.classList.add('hidden');
-      }
-    }
-
-    function fillSampleProfile() {
-      document.getElementById('nickname').value = '八丈のハヤト';
-      document.getElementById('region').value = '東京都（本土・23区/多摩）';
-      document.getElementById('practiceArea').value = '新宿・渋谷のスタジオ（年2回は八丈島へ！）';
-      document.getElementById('footwork').value = '八丈島・本土へ遠征あり';
-      document.querySelector('input[name="gender"][value="男性"]').checked = true;
-      toggleOtherGender();
-      document.getElementById('genderPublic').checked = true;
-
-      document.querySelectorAll('input[name="purpose"]').forEach((el) => {
-        el.checked = true;
-      });
-      document.querySelector('input[name="sessionTarget"][value="性別を問わない"]').checked = true;
-      document.querySelectorAll('input[name="romanceTarget"]').forEach((el) => {
-        el.checked = el.value === '女性' || el.value === 'ノンバイナリー・Xジェンダー';
+    function renderUsers() {
+      const grid = document.getElementById('users-grid');
+      const filtered = allUsers.filter(u => {
+        const purposes = JSON.parse(u.purposes || '[]');
+        if (currentFilter === 'session') return purposes.includes('太鼓セッション・練習仲間');
+        if (currentFilter === 'romance') return purposes.includes('パートナー・恋愛も意識');
+        return true;
       });
 
-      document.getElementById('bachiLength').value = '41cm';
-      document.getElementById('bachiThickness').value = '2.4cm';
-      document.getElementById('bachiWeight').value = 'やや重め（135g）';
-      document.getElementById('bachiMaterial').value = '樫（かし）';
-
-      document.querySelectorAll('input[name="rhythm"]').forEach((el) => {
-        el.checked = el.value === 'ゆうきち' || el.value === 'とんこ';
-      });
-      document.querySelector('input[name="part"][value="両方"]').checked = true;
-
-      document.querySelectorAll('input[name="costume"]').forEach((el) => {
-        el.checked = el.value === '黄八丈' || el.value === '半纏';
-      });
-      document.getElementById('costumeOther').value = '夏はオリジナルの島Tシャツ';
-      document.getElementById('playStyle').value =
-        '序盤はどっしり下拍子で土台を作り、後半に相手と目を合わせながら一気に加速する掛け合いが大好きです！';
-
-      collectProfileFromForm(false);
-      showToast('サンプルプロフィールを入力しました！', 'success');
-    }
-
-    function collectProfileFromForm(showWarning = true) {
-      const nickname = document.getElementById('nickname').value.trim();
-      if (showWarning && !nickname) {
-        showToast('ニックネームを入力してください', 'error');
-        return false;
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-2 card-bg rounded-xl p-8 text-center text-sm text-stone-400">まだ該当する打ち手がいません。「マイプロフィール」から最初の1人として登録しましょう！</div>`;
+        return;
       }
 
-      const genderVal = document.querySelector('input[name="gender"]:checked')?.value || '回答しない';
-      const purposes = Array.from(document.querySelectorAll('input[name="purpose"]:checked')).map((el) => el.value);
-      const romanceTargets = Array.from(document.querySelectorAll('input[name="romanceTarget"]:checked')).map((el) => el.value);
-      const rhythms = Array.from(document.querySelectorAll('input[name="rhythm"]:checked')).map((el) => el.value);
-      const costumes = Array.from(document.querySelectorAll('input[name="costume"]:checked')).map((el) => el.value);
+      grid.innerHTML = filtered.map(u => {
+        const purposes = JSON.parse(u.purposes || '[]');
+        const rhythms = JSON.parse(u.rhythms || '[]');
+        const costumes = JSON.parse(u.costumes || '[]');
+        const isMe = currentUser && currentUser.auth.id === u.id;
+        const likedSession = myLikes.some(l => l.to_user_id === u.id && l.like_type === 'session');
+        const likedRomance = myLikes.some(l => l.to_user_id === u.id && l.like_type === 'romance');
 
-      state.profile = {
-        nickname: nickname || 'ゲスト打ち手',
-        region: document.getElementById('region').value,
-        practiceArea: document.getElementById('practiceArea').value.trim() || '未設定',
-        footwork: document.getElementById('footwork').value,
-        gender: genderVal === 'その他' ? (document.getElementById('genderOther').value.trim() || 'その他') : genderVal,
-        genderPublic: document.getElementById('genderPublic').checked,
-        purposes: purposes.length ? purposes : ['🥁 ガチ練習・セッション仲間'],
-        sessionTarget: document.querySelector('input[name="sessionTarget"]:checked')?.value || '性別を問わない',
-        romanceTargets,
-        bachi: {
-          length: document.getElementById('bachiLength').value.trim() || '未記入',
-          thickness: document.getElementById('bachiThickness').value.trim() || '未記入',
-          weight: document.getElementById('bachiWeight').value.trim() || '未記入',
-          material: document.getElementById('bachiMaterial').value.trim() || '未記入',
-        },
-        rhythms: rhythms.length ? rhythms : ['ゆうきち'],
-        part: document.querySelector('input[name="part"]:checked')?.value || '両方',
-        costumes,
-        costumeOther: document.getElementById('costumeOther').value.trim(),
-        playStyle: document.getElementById('playStyle').value.trim() || '自由な掛け合いを楽しみたいです',
-      };
-      return true;
-    }
-
-    function saveProfileAndProceed(event) {
-      event.preventDefault();
-      if (!collectProfileFromForm(true)) return;
-      showToast('プロフィールを保存しました！AI性格診断へ進みます', 'success');
-      switchTab('diagnosis');
-    }
-
-    // =========================================================
-    // 4. 画面2：八丈太鼓・性格診断（Gemini API + フォールバック）
-    // =========================================================
-    function renderQuizQuestions() {
-      const container = document.getElementById('quiz-container');
-      container.innerHTML = QUIZ_QUESTIONS.map((q) => {
-        const ans = state.quizAnswers[q.id];
         return `
-          <div class="bg-white rounded-2xl p-5 shadow-sm border border-tobi/15">
-            <div class="flex items-center gap-2 mb-3">
-              <span class="px-2.5 py-0.5 rounded-lg bg-kuro text-kogane text-xs font-black">Q${q.id}</span>
-              <h3 class="font-bold text-sm sm:text-base text-kuro">${q.question}</h3>
+          <div class="card-bg rounded-xl p-5 flex flex-col justify-between space-y-4">
+            <div class="space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h3 class="font-bold text-base text-white">${u.nickname}</h3>
+                    ${u.show_gender ? `<span class="text-[11px] bg-[#29221e] px-2 py-0.5 rounded text-stone-300">${u.gender_identity}</span>` : ''}
+                    ${isMe ? `<span class="text-[11px] gold-bg px-2 py-0.5 rounded font-bold">あなた</span>` : ''}
+                  </div>
+                  <p class="text-xs text-stone-400 mt-0.5">📍 ${u.region} ${u.activity_area ? `(${u.activity_area})` : ''} / ${u.mobility}</p>
+                </div>
+              </div>
+
+              ${u.diagnosis_type ? `<div class="bg-[#14110f] border border-[#382e27] rounded-lg px-3 py-1.5 text-xs gold-text font-bold">✨ ${u.diagnosis_type}</div>` : ''}
+
+              <div class="flex flex-wrap gap-1">
+                ${purposes.map(p => `<span class="text-[11px] bg-[#2e241d] text-amber-200 px-2 py-0.5 rounded">${p}</span>`).join('')}
+              </div>
+
+              <div class="text-xs text-stone-300 bg-[#14110f] p-2.5 rounded-lg space-y-1">
+                <div><span class="text-stone-400">🥢 バチ：</span>${u.bachi_material} / ${u.bachi_length} / ${u.bachi_thickness} / ${u.bachi_weight}</div>
+                ${rhythms.length ? `<div><span class="text-stone-400">🎵 リズム：</span>${rhythms.join('・')}</div>` : ''}
+                ${costumes.length ? `<div><span class="text-stone-400">👘 衣装：</span>${costumes.join('・')} ${u.costume_other || ''}</div>` : ''}
+              </div>
+
+              ${u.play_style ? `<p class="text-xs text-stone-300 leading-relaxed">${u.play_style}</p>` : ''}
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <button
-                type="button"
-                onclick="selectQuizAnswer(${q.id}, 'A')"
-                class="text-left p-4 rounded-xl border-2 transition-all flex items-start gap-3 ${
-                  ans === 'A'
-                    ? 'border-yamabuki bg-yamabuki/15 shadow-sm'
-                    : 'border-tobi/15 bg-washi/40 hover:border-yamabuki/60'
-                }"
-              >
-                <span class="w-7 h-7 rounded-full flex-shrink-0 flex items-center justify-center font-black text-xs ${
-                  ans === 'A' ? 'bg-yamabuki text-kuro' : 'bg-tobi/15 text-tobi'
-                }">A</span>
-                <span class="text-sm font-medium text-kuro leading-snug">${q.optionA.text}</span>
-              </button>
-              <button
-                type="button"
-                onclick="selectQuizAnswer(${q.id}, 'B')"
-                class="text-left p-4 rounded-xl border-2 transition-all flex items-start gap-3 ${
-                  ans === 'B'
-                    ? 'border-yamabuki bg-yamabuki/15 shadow-sm'
-                    : 'border-tobi/15 bg-washi/40 hover:border-yamabuki/60'
-                }"
-              >
-                <span class="w-7 h-7 rounded-full flex-shrink-0 flex items-center justify-center font-black text-xs ${
-                  ans === 'B' ? 'bg-yamabuki text-kuro' : 'bg-tobi/15 text-tobi'
-                }">B</span>
-                <span class="text-sm font-medium text-kuro leading-snug">${q.optionB.text}</span>
-              </button>
-            </div>
+
+            ${!isMe ? `
+              <div class="flex gap-2 pt-2 border-t border-[#382e27]">
+                <button onclick="sendLike('${u.id}', 'session')" ${likedSession ? 'disabled' : ''} class="flex-1 py-2 rounded-lg text-xs font-bold transition ${likedSession ? 'bg-stone-700 text-stone-400' : 'bg-[#2e241d] gold-text border gold-border hover:bg-[#3d2f26]'}">
+                  ${likedSession ? '✓ 叩こう！送信済' : '🥁 一緒に叩こう！'}
+                </button>
+                ${purposes.includes('パートナー・恋愛も意識') ? `
+                  <button onclick="sendLike('${u.id}', 'romance')" ${likedRomance ? 'disabled' : ''} class="flex-1 py-2 rounded-lg text-xs font-bold transition ${likedRomance ? 'bg-stone-700 text-stone-400' : 'gold-bg hover:opacity-90'}">
+                    ${likedRomance ? '✓ 気になる送信済' : '💛 気になる！'}
+                  </button>
+                ` : ''}
+              </div>
+            ` : ''}
           </div>
         `;
       }).join('');
     }
 
-    function selectQuizAnswer(questionId, choice) {
-      state.quizAnswers[questionId] = choice;
-      renderQuizQuestions();
-    }
-
-    // 指数バックオフ付きフェッチヘルパー
-    async function fetchWithRetry(url, options, maxRetries = 3) {
-      let delay = 1000;
-      for (let i = 0; i < maxRetries; i++) {
-        try {
-          const res = await fetch(url, options);
-          if (res.ok) return res;
-          if (res.status === 429 || res.status >= 500) {
-            await new Promise((r) => setTimeout(r, delay));
-            delay *= 2;
-            continue;
-          }
-          throw new Error(`HTTP ${res.status}`);
-        } catch (err) {
-          if (i === maxRetries - 1) throw err;
-          await new Promise((r) => setTimeout(r, delay));
-          delay *= 2;
-        }
-      }
-      throw new Error('Max retries reached');
-    }
-
-    async function runAIDiagnosis() {
-      // 未回答チェック
-      const unanswered = QUIZ_QUESTIONS.filter((q) => !state.quizAnswers[q.id]);
-      if (unanswered.length > 0) {
-        showToast(`未回答の質問が ${unanswered.length} 問あります（すべて選んでください）`, 'error');
+    async function sendLike(toUserId, likeType) {
+      if (!currentUser) {
+        alert('「いいね！」を送るにはGoogleログインが必要です。');
         return;
       }
-
-      collectProfileFromForm(false);
-
-      const loadingEl = document.getElementById('diagnosis-loading');
-      const resultEl = document.getElementById('diagnosis-result');
-      const btn = document.getElementById('run-diagnosis-btn');
-
-      loadingEl.classList.remove('hidden');
-      resultEl.classList.add('hidden');
-      btn.disabled = true;
-      btn.classList.add('opacity-50', 'cursor-not-allowed');
-
-      const answersSummary = QUIZ_QUESTIONS.map((q) => {
-        const chosen = state.quizAnswers[q.id] === 'A' ? q.optionA.text : q.optionB.text;
-        return `Q${q.id}. ${q.question} → ${chosen}`;
-      }).join('\n');
-
-      const p = state.profile;
-      const prompt = `
-あなたは「八丈太鼓」の達人であり、ユーモアと洞察力にあふれた性格診断＆恋愛カウンセラーです。
-以下のユーザープロフィールと5つの質問回答を分析し、八丈太鼓の世界観に根ざした性格診断結果をJSONで生成してください。
-
-【ユーザープロフィール】
-- ニックネーム: ${p.nickname}
-- 地域: ${p.region}（活動エリア: ${p.practiceArea}）
-- 使用バチ: 長さ=${p.bachi.length}, 太さ=${p.bachi.thickness}, 重さ=${p.bachi.weight}, 材質=${p.bachi.material}
-- 得意な下拍子リズム: ${p.rhythms.join('、')}
-- 得意なパート: ${p.part}
-- 衣装: ${p.costumes.join('、')}${p.costumeOther ? '、' + p.costumeOther : ''}
-- 演奏スタイル: ${p.playStyle}
-
-【性格診断5問の回答】
-${answersSummary}
-
-【出力要件】
-- type_name: キャッチーでユニークな八丈太鼓タイプ名（例：「鉄壁の土台・ゆうきち職人」「疾風怒濤のアドリブ・スナイパー」）
-- catchphrase: 30文字以内の印象的なキャッチコピー
-- play_analysis: バチの材質・重さや得意リズム、演奏スタイルに具体的に触れた演奏傾向の解説（120〜180文字）
-- romance_tendency: 太鼓の叩き方とリンクさせた恋愛・人付き合いの傾向（100〜150文字）
-- ideal_partner: 相性の良いセッション相手＆パートナー像（100〜140文字）
-- stats: 0〜100の整数4項目（stability: 安定感, improv: アドリブ力, festival: お祭り度, craft: 職人こだわり度）
-`;
-
-      try {
-        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-        const payload = {
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: {
-            responseMimeType: 'application/json',
-            responseSchema: {
-              type: 'OBJECT',
-              properties: {
-                type_name: { type: 'STRING' },
-                catchphrase: { type: 'STRING' },
-                play_analysis: { type: 'STRING' },
-                romance_tendency: { type: 'STRING' },
-                ideal_partner: { type: 'STRING' },
-                stats: {
-                  type: 'OBJECT',
-                  properties: {
-                    stability: { type: 'INTEGER' },
-                    improv: { type: 'INTEGER' },
-                    festival: { type: 'INTEGER' },
-                    craft: { type: 'INTEGER' },
-                  },
-                  required: ['stability', 'improv', 'festival', 'craft'],
-                },
-              },
-              required: ['type_name', 'catchphrase', 'play_analysis', 'romance_tendency', 'ideal_partner', 'stats'],
-            },
-          },
-        };
-
-        const response = await fetchWithRetry(apiUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
-        });
-        const data = await response.json();
-        const jsonText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (!jsonText) throw new Error('Empty response');
-
-        const parsed = JSON.parse(jsonText);
-        state.diagnosisResult = { ...parsed, isFallback: false };
-      } catch (err) {
-        // 万が一のAPIエラー時はローカルのフォールバック診断で確実に体験を完結させる
-        state.diagnosisResult = generateFallbackDiagnosis();
-        showToast('オフライン診断エンジンで結果を作成しました', 'info');
-      } finally {
-        loadingEl.classList.add('hidden');
-        btn.disabled = false;
-        btn.classList.remove('opacity-50', 'cursor-not-allowed');
-        renderDiagnosisResult(state.diagnosisResult);
-        renderMatchList(); // 診断結果を相性計算に反映
-      }
-    }
-
-    function generateFallbackDiagnosis() {
-      const a = state.quizAnswers;
-      const p = state.profile;
-      const stability = (a[1] === 'A' ? 45 : 20) + (a[2] === 'A' ? 35 : 15) + (a[4] === 'A' ? 15 : 5);
-      const improv = (a[1] === 'B' ? 45 : 18) + (a[2] === 'B' ? 35 : 20) + 12;
-      const festival = (a[3] === 'B' ? 45 : 18) + (a[5] === 'B' ? 40 : 18) + 10;
-      const craft = (a[3] === 'A' ? 35 : 15) + (a[4] === 'B' ? 35 : 15) + (a[5] === 'A' ? 25 : 10);
-
-      const mainRhythm = p.rhythms[0] || 'ゆうきち';
-      const material = p.bachi.material !== '未記入' ? p.bachi.material : 'こだわりの木製';
-
-      let type_name = `鉄壁の土台・${mainRhythm}職人`;
-      let catchphrase = 'どんな上拍子も包み込む、島一番の安心感と包容力';
-
-      if (improv >= stability && festival >= 70) {
-        type_name = `爆速フルスロットル・${mainRhythm}番長`;
-        catchphrase = 'テンポが上がるほど笑顔が弾ける、お祭りグルーヴの火付け役';
-      } else if (improv > stability) {
-        type_name = `変幻自在のアドリブ・スナイパー`;
-        catchphrase = '相手の息遣いを読み、一瞬の隙に華を咲かせる自由人';
-      } else if (craft >= 75) {
-        type_name = `粋な黄八丈・グルーヴマスター`;
-        catchphrase = '一打の音色と所作の美しさに魂を宿す、孤高の美学派';
-      }
-
-      return {
-        type_name,
-        catchphrase,
-        play_analysis: `${material}のバチと得意リズム「${p.rhythms.join('・')}」の組み合わせから、${
-          stability >= improv
-            ? '芯の通ったリズムで場全体を支える頼もしさ'
-            : '相手のテンションを引き上げて化学反応を起こす瞬発力'
-        }が際立っています。「${p.playStyle.slice(0, 28)}…」というスタイルにもあなたの個性が表れています。`,
-        romance_tendency:
-          stability >= improv
-            ? '恋愛や人付き合いでも聞き役・支え役に回ることが多く、誠実にじっくり信頼を育てるタイプ。言葉が少なくても安心感を与えられます。'
-            : '会話や空気のノリを大切にする情熱タイプ。一緒に笑い合えたり、新しい刺激を共有できる相手に強く惹かれます。',
-        ideal_partner:
-          stability >= improv
-            ? 'テンポをグイグイ引っ張ってくれる上拍子気質の自由人。あなたの包容力で相手がのびのび輝ける最高のコンビになります。'
-            : 'あなたの自由な発想や加速をニコニコ受け止めてくれる、どっしり安定感のある下拍子タイプと相性抜群です。',
-        stats: {
-          stability: Math.min(98, stability),
-          improv: Math.min(98, improv),
-          festival: Math.min(98, festival),
-          craft: Math.min(98, craft),
-        },
-        isFallback: true,
-      };
-    }
-
-    function renderDiagnosisResult(res) {
-      const container = document.getElementById('diagnosis-result');
-      const statItems = [
-        { label: '安定感（下拍子力）', value: res.stats.stability, color: 'bg-tobi' },
-        { label: 'アドリブ力（上拍子力）', value: res.stats.improv, color: 'bg-yamabuki' },
-        { label: 'お祭り度（盛り上げ力）', value: res.stats.festival, color: 'bg-amber-500' },
-        { label: '職人こだわり度', value: res.stats.craft, color: 'bg-kuro' },
-      ];
-
-      container.innerHTML = `
-        <div class="bg-white rounded-3xl shadow-xl border-2 border-yamabuki overflow-hidden">
-          <!-- ヘッダー -->
-          <div class="kihachijo-plaid text-washi p-6 sm:p-8 text-center relative">
-            <span class="inline-block px-3 py-1 rounded-full bg-kogane/20 border border-kogane/50 text-kogane text-xs font-bold mb-3">
-              ${state.profile.nickname} さんの診断結果 ${res.isFallback ? '（ローカル判定）' : '（Gemini AI 判定）'}
-            </span>
-            <h3 class="font-serif text-2xl sm:text-3xl font-extrabold text-kogane tracking-wide">
-              ${res.type_name}
-            </h3>
-            <p class="text-sm sm:text-base text-washi/90 font-medium mt-2">
-              「${res.catchphrase}」
-            </p>
-          </div>
-          <div class="kihachijo-border-top"></div>
-
-          <!-- 本文＆ステータス -->
-          <div class="p-6 sm:p-8 space-y-6">
-            <!-- 4項目スコアバー -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-washi/80 p-5 rounded-2xl border border-tobi/10">
-              ${statItems
-                .map(
-                  (s) => `
-                <div>
-                  <div class="flex justify-between text-xs font-bold text-kuro mb-1">
-                    <span>${s.label}</span>
-                    <span class="text-tobi">${s.value} / 100</span>
-                  </div>
-                  <div class="w-full h-2.5 bg-tobi/10 rounded-full overflow-hidden">
-                    <div class="h-full ${s.color} rounded-full transition-all duration-700" style="width: ${s.value}%"></div>
-                  </div>
-                </div>
-              `
-                )
-                .join('')}
-            </div>
-
-            <!-- 3つの解説ブロック -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div class="p-4 rounded-2xl bg-washi/50 border border-tobi/15">
-                <h4 class="font-bold text-sm text-tobi mb-2 flex items-center gap-1.5">
-                  <span>🥁</span><span>演奏・バチ傾向</span>
-                </h4>
-                <p class="text-xs sm:text-sm text-kuro/90 leading-relaxed">${res.play_analysis}</p>
-              </div>
-              <div class="p-4 rounded-2xl bg-washi/50 border border-tobi/15">
-                <h4 class="font-bold text-sm text-tobi mb-2 flex items-center gap-1.5">
-                  <span>💛</span><span>恋愛・人付き合い傾向</span>
-                </h4>
-                <p class="text-xs sm:text-sm text-kuro/90 leading-relaxed">${res.romance_tendency}</p>
-              </div>
-              <div class="p-4 rounded-2xl bg-yamabuki/10 border border-yamabuki/40">
-                <h4 class="font-bold text-sm text-tobi mb-2 flex items-center gap-1.5">
-                  <span>✨</span><span>相性抜群の相手</span>
-                </h4>
-                <p class="text-xs sm:text-sm text-kuro/90 leading-relaxed">${res.ideal_partner}</p>
-              </div>
-            </div>
-
-            <!-- マッチング画面へ進むCTA -->
-            <div class="flex justify-center pt-2">
-              <button
-                type="button"
-                onclick="switchTab('matching')"
-                class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-kuro hover:bg-tobi text-kogane font-extrabold text-base shadow-lg border border-yamabuki/50 transition-all active:scale-95 flex items-center justify-center gap-2"
-              >
-                <span>相性の良い相手を見る</span>
-                <span>→</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      `;
-
-      container.classList.remove('hidden');
-      container.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
-    // =========================================================
-    // 5. 画面3：マッチング一覧・相性計算・AI相性占い
-    // =========================================================
-    function calculateCompatibility(user) {
-      const me = state.profile;
-      let sessionScore = 68;
-      let partnerScore = 65;
-      const commonTags = [];
-
-      // 1. 下拍子リズムの共通点
-      const sharedRhythms = user.rhythms.filter((r) => me.rhythms.includes(r));
-      if (sharedRhythms.length > 0) {
-        sessionScore += sharedRhythms.length * 8;
-        partnerScore += 5;
-        commonTags.push(`${sharedRhythms[0]}共通`);
-      }
-
-      // 2. パートの補完性（下拍子 × 上拍子 は最高）
-      if (
-        (me.part === '下拍子派' && user.part === '上拍子派') ||
-        (me.part === '上拍子派' && user.part === '下拍子派')
-      ) {
-        sessionScore += 14;
-        commonTags.push('上下パート補完');
-      } else if (me.part === '両方' || user.part === '両方') {
-        sessionScore += 9;
-      }
-
-      // 3. バチ材質の一致
-      if (me.bachi.material && me.bachi.material !== '未記入' && me.bachi.material.includes(user.bachi.material)) {
-        sessionScore += 7;
-        partnerScore += 6;
-        commonTags.push(`${user.bachi.material}バチ仲間`);
-      }
-
-      // 4. 衣装の共通点
-      const sharedCostumes = user.costumes.filter((c) => me.costumes.includes(c));
-      if (sharedCostumes.length > 0) {
-        partnerScore += sharedCostumes.length * 7;
-        commonTags.push(`${sharedCostumes[0]}好き`);
-      }
-
-      // 5. 地域・目的の一致
-      if (me.region === user.region) {
-        sessionScore += 6;
-        partnerScore += 10;
-        commonTags.push('同エリア');
-      }
-      const sharedPurposes = user.purposes.filter((p) => me.purposes.includes(p));
-      if (sharedPurposes.length > 0) {
-        partnerScore += sharedPurposes.length * 5;
-      }
-
-      // 6. 診断スコアがある場合の補正
-      if (state.diagnosisResult?.stats) {
-        const mySt = state.diagnosisResult.stats;
-        // 安定感とアドリブ力の補完関係
-        const diff = Math.abs(mySt.stability - user.stats.improv);
-        if (diff < 25) sessionScore += 6;
-        const festDiff = Math.abs(mySt.festival - user.stats.festival);
-        if (festDiff < 25) partnerScore += 7;
-      }
-
-      return {
-        sessionScore: Math.min(99, Math.max(60, sessionScore)),
-        partnerScore: Math.min(99, Math.max(58, partnerScore)),
-        commonTags: commonTags.slice(0, 3),
-      };
-    }
-
-    function renderMatchList() {
-      const areaFilter = document.getElementById('filter-area').value;
-      const purposeFilter = document.getElementById('filter-purpose').value;
-      const rhythmFilter = document.getElementById('filter-rhythm').value;
-
-      const filtered = MOCK_USERS.filter((u) => {
-        if (areaFilter === '東京都（八丈島）' && u.region !== '東京都（八丈島）') return false;
-        if (areaFilter === '東京都（本土）' && u.region !== '東京都（本土・23区/多摩）') return false;
-        if (
-          areaFilter === '関東圏' &&
-          !['東京都（八丈島）', '東京都（本土・23区/多摩）', '神奈川県', '千葉県', '埼玉県'].includes(u.region)
-        ) {
-          return false;
-        }
-        if (
-          areaFilter === 'その他' &&
-          ['東京都（八丈島）', '東京都（本土・23区/多摩）', '神奈川県', '千葉県', '埼玉県'].includes(u.region)
-        ) {
-          return false;
-        }
-        if (purposeFilter !== 'all' && !u.purposes.includes(purposeFilter)) return false;
-        if (rhythmFilter !== 'all' && !u.rhythms.includes(rhythmFilter)) return false;
-        return true;
+      const res = await fetch('/api/like', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ to_user_id: toUserId, like_type: likeType })
       });
-
-      // 相性スコアが高い順に並べる
-      const enriched = filtered
-        .map((u) => ({ ...u, compat: calculateCompatibility(u) }))
-        .sort((a, b) => b.compat.sessionScore + b.compat.partnerScore - (a.compat.sessionScore + a.compat.partnerScore));
-
-      document.getElementById('match-count-badge').textContent = `${enriched.length}名表示中`;
-      const grid = document.getElementById('match-grid');
-
-      if (enriched.length === 0) {
-        grid.innerHTML = `
-          <div class="col-span-full bg-white rounded-2xl p-10 text-center border border-tobi/15">
-            <p class="text-3xl mb-2">🥁</p>
-            <p class="font-bold text-tobi">条件に合う相手が見つかりませんでした</p>
-            <p class="text-xs text-tobi/70 mt-1">フィルターを緩めて探してみてください</p>
-          </div>
-        `;
-        return;
-      }
-
-      grid.innerHTML = enriched
-        .map((u) => {
-          const approachedSession = state.approaches[u.id]?.session;
-          const approachedRomance = state.approaches[u.id]?.romance;
-          return `
-            <article class="bg-white rounded-2xl shadow-sm hover:shadow-md transition-all border border-tobi/15 overflow-hidden flex flex-col">
-              <!-- カード上部ヘッダー -->
-              <div class="p-4 sm:p-5 bg-gradient-to-r from-washi via-washiDark/50 to-washi border-b border-tobi/10">
-                <div class="flex items-start gap-3.5">
-                  <!-- アバター -->
-                  <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl shadow-sm flex-shrink-0 border-2 border-yamabuki/60" style="background-color: ${u.avatarColor};">
-                    <span>${u.avatarEmoji}</span>
-                  </div>
-                  <div class="min-w-0 flex-1">
-                    <div class="flex flex-wrap items-center gap-1.5">
-                      <h3 class="font-serif font-extrabold text-base sm:text-lg text-kuro truncate">${u.nickname}</h3>
-                      ${
-                        u.genderPublic
-                          ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-tobi/10 text-tobi">${u.gender}</span>`
-                          : `<span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-gray-100 text-gray-500">性別非公開</span>`
-                      }
-                    </div>
-                    <p class="text-xs font-bold text-yamabuki mt-0.5">🏷️ ${u.typeName}</p>
-                    <div class="flex flex-wrap gap-1.5 mt-2">
-                      <span class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-white border border-tobi/15 text-kuro">📍 ${u.region}</span>
-                      <span class="text-[11px] font-medium px-2 py-0.5 rounded-lg bg-white border border-tobi/15 text-tobi">🚗 ${u.footwork}</span>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- 目的バッジ -->
-                <div class="flex flex-wrap gap-1.5 mt-3">
-                  ${u.purposes
-                    .map(
-                      (p) => `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-kuro text-kogane">${p}</span>`
-                    )
-                    .join('')}
-                </div>
-              </div>
-
-              <!-- 相性メーター＆共通タグ -->
-              <div class="px-4 sm:px-5 py-3 bg-yamabuki/10 border-b border-yamabuki/20 space-y-2">
-                <div class="grid grid-cols-2 gap-3">
-                  <div>
-                    <div class="flex justify-between text-xs font-bold text-kuro mb-1">
-                      <span>🥁 セッション相性</span>
-                      <span class="text-tobi">${u.compat.sessionScore}%</span>
-                    </div>
-                    <div class="w-full h-2 bg-white rounded-full overflow-hidden">
-                      <div class="h-full bg-tobi rounded-full" style="width: ${u.compat.sessionScore}%"></div>
-                    </div>
-                  </div>
-                  <div>
-                    <div class="flex justify-between text-xs font-bold text-kuro mb-1">
-                      <span>💛 パートナー相性</span>
-                      <span class="text-amber-700">${u.compat.partnerScore}%</span>
-                    </div>
-                    <div class="w-full h-2 bg-white rounded-full overflow-hidden">
-                      <div class="h-full bg-yamabuki rounded-full" style="width: ${u.compat.partnerScore}%"></div>
-                    </div>
-                  </div>
-                </div>
-                ${
-                  u.compat.commonTags.length > 0
-                    ? `<div class="flex flex-wrap gap-1.5 pt-0.5">
-                        <span class="text-[11px] font-bold text-tobi/80">🔥 共通点:</span>
-                        ${u.compat.commonTags
-                          .map(
-                            (tag) =>
-                              `<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-white text-tobi border border-yamabuki/40">${tag}</span>`
-                          )
-                          .join('')}
-                      </div>`
-                    : ''
-                }
-              </div>
-
-              <!-- 太鼓スペック詳細 -->
-              <div class="p-4 sm:p-5 space-y-3 flex-1 text-xs sm:text-sm">
-                <div class="grid grid-cols-2 gap-2 bg-washi/70 p-3 rounded-xl border border-tobi/10 text-xs">
-                  <div>
-                    <span class="text-tobi/70 font-bold block">得意パート</span>
-                    <span class="font-bold text-kuro">${u.part}</span>
-                  </div>
-                  <div>
-                    <span class="text-tobi/70 font-bold block">得意リズム</span>
-                    <span class="font-bold text-kuro">${u.rhythms.join(' / ')}</span>
-                  </div>
-                  <div class="col-span-2 pt-1 border-t border-tobi/10">
-                    <span class="text-tobi/70 font-bold block">使用バチ</span>
-                    <span class="font-medium text-kuro">材質:${u.bachi.material} / 長さ:${u.bachi.length} / 太さ:${u.bachi.thickness} / ${u.bachi.weight}</span>
-                  </div>
-                  <div class="col-span-2">
-                    <span class="text-tobi/70 font-bold block">衣装スタイル</span>
-                    <span class="font-medium text-kuro">${u.costumes.join('・')}</span>
-                  </div>
-                </div>
-
-                <p class="text-xs sm:text-sm text-kuro/90 leading-relaxed italic bg-washi/40 p-3 rounded-xl border-l-4 border-yamabuki">
-                  「${u.playStyle}」
-                </p>
-              </div>
-
-              <!-- アクションボタン -->
-              <div class="p-4 pt-0 space-y-2">
-                <div class="grid grid-cols-2 gap-2">
-                  <button
-                    type="button"
-                    onclick="handleApproach('${u.id}', 'session')"
-                    class="py-2.5 px-2 rounded-xl font-extrabold text-xs sm:text-sm transition-all active:scale-95 ${
-                      approachedSession
-                        ? 'bg-emerald-600 text-white shadow-inner'
-                        : 'bg-kuro hover:bg-tobi text-kogane shadow-sm'
-                    }"
-                  >
-                    ${approachedSession ? '✓ セッション希望済' : '🥁 一緒に叩こう！'}
-                  </button>
-                  <button
-                    type="button"
-                    onclick="handleApproach('${u.id}', 'romance')"
-                    class="py-2.5 px-2 rounded-xl font-extrabold text-xs sm:text-sm transition-all active:scale-95 ${
-                      approachedRomance
-                        ? 'bg-rose-500 text-white shadow-inner'
-                        : 'bg-gradient-to-r from-yamabuki to-kogane hover:brightness-105 text-kuro shadow-sm'
-                    }"
-                  >
-                    ${approachedRomance ? '✓ 気が合いそう済' : '💛 気が合いそう！'}
-                  </button>
-                </div>
-                <button
-                  type="button"
-                  onclick="openAICompatibility('${u.id}')"
-                  class="w-full py-2.5 px-3 rounded-xl border border-tobi/25 bg-washi hover:bg-yamabuki/15 text-tobi font-bold text-xs transition-all flex items-center justify-center gap-1.5"
-                >
-                  <span>✨ AIに二人の相性を占ってもらう</span>
-                </button>
-              </div>
-            </article>
-          `;
-        })
-        .join('');
-    }
-
-    // アプローチ処理＆モーダル表示
-    function handleApproach(userId, type) {
-      const user = MOCK_USERS.find((u) => u.id === userId);
-      if (!user) return;
-
-      if (!state.approaches[userId]) state.approaches[userId] = { session: false, romance: false };
-      state.approaches[userId][type] = true;
-      state.currentApproachTarget = { user, type };
-
-      renderMatchList();
-
-      document.getElementById('approach-modal-emoji').textContent = type === 'session' ? '🥁' : '💛';
-      document.getElementById('approach-modal-title').textContent =
-        type === 'session' ? '「一緒に叩こう！」を送信！' : '「気が合いそう！」を送信！';
-      document.getElementById('approach-modal-subtitle').textContent =
-        `${user.nickname} さんとマッチング成立の予感（デモ）`;
-      document.getElementById('approach-message-input').value = '';
-      document.getElementById('approach-modal').classList.remove('hidden');
-    }
-
-    function setQuickMsg(text) {
-      document.getElementById('approach-message-input').value = text;
-    }
-
-    function sendGreetingMessage() {
-      const msg = document.getElementById('approach-message-input').value.trim();
-      const targetName = state.currentApproachTarget?.user?.nickname || '相手';
-      closeModal('approach-modal');
-      if (msg) {
-        showToast(`${targetName} さんにメッセージを送りました！`, 'success');
-      } else {
-        showToast(`${targetName} さんにアプローチしました！`, 'success');
+      const data = await res.json();
+      if (data.ok) {
+        if (data.matched) {
+          alert(`🎉 マッチング成立しました！\nお互いに希望が一致しました。\n連絡先メールアドレス: ${data.matchedEmail}`);
+        } else {
+          alert('送信しました！相手からも反応があるとマッチング成立になります。');
+        }
+        await loadUsers();
       }
     }
 
-    // Gemini APIによる「二人の相性占い」
-    async function openAICompatibility(userId) {
-      const user = MOCK_USERS.find((u) => u.id === userId);
-      if (!user) return;
+    function switchTab(tab) {
+      document.getElementById('view-discover').classList.toggle('hidden', tab !== 'discover');
+      document.getElementById('view-profile').classList.toggle('hidden', tab !== 'profile');
 
-      collectProfileFromForm(false);
-      const me = state.profile;
-      const compat = calculateCompatibility(user);
-
-      document.getElementById('ai-compat-title').textContent = `${me.nickname} × ${user.nickname}`;
-      const body = document.getElementById('ai-compat-body');
-      body.innerHTML = `
-        <div class="py-10 text-center space-y-3">
-          <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-kuro text-kogane text-2xl animate-taiko">✨</div>
-          <p class="font-serif font-bold text-tobi">Gemini AI が二人の掛け合いをイメージ中…</p>
-          <p class="text-xs text-tobi/70">バチの音色とリズムの重なりを占っています</p>
-        </div>
-      `;
-      document.getElementById('ai-compat-modal').classList.remove('hidden');
-
-      const prompt = `
-八丈太鼓マッチングアプリのAI相性占い師として、以下の2人が一緒に太鼓を叩いたときの「掛け合いイメージ」と「人間関係・恋愛相性」を楽しく熱量高めに占ってください。
-
-【自分】
-- 名前: ${me.nickname} / 地域: ${me.region} / パート: ${me.part}
-- 得意リズム: ${me.rhythms.join('、')} / バチ: ${me.bachi.material} (${me.bachi.weight})
-- 衣装: ${me.costumes.join('、')} / 演奏スタイル: ${me.playStyle}
-- 診断タイプ: ${state.diagnosisResult?.type_name || '未診断'}
-
-【相手】
-- 名前: ${user.nickname} / 地域: ${user.region} / パート: ${user.part}
-- 得意リズム: ${user.rhythms.join('、')} / バチ: ${user.bachi.material} (${user.bachi.weight})
-- 衣装: ${user.costumes.join('、')} / 演奏スタイル: ${user.playStyle}
-- 診断タイプ: ${user.typeName}
-
-JSONで以下の3項目を返してください：
-- headline: 二人のコンビ名やキャッチコピー（25文字以内）
-- session_image: 一緒に八丈太鼓を叩いたときの掛け合いシミュレーション（120〜160文字）
-- advice: 仲良くなるためのおすすめの一言やデート・練習プラン（100〜140文字）
-`;
-
-      try {
-        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-        const payload = {
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: {
-            responseMimeType: 'application/json',
-            responseSchema: {
-              type: 'OBJECT',
-              properties: {
-                headline: { type: 'STRING' },
-                session_image: { type: 'STRING' },
-                advice: { type: 'STRING' },
-              },
-              required: ['headline', 'session_image', 'advice'],
-            },
-          },
-        };
-        const res = await fetchWithRetry(apiUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
-        });
-        const data = await res.json();
-        const jsonText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (!jsonText) throw new Error('Empty');
-        const parsed = JSON.parse(jsonText);
-        renderAICompatResult(parsed, compat, user, false);
-      } catch (err) {
-        // フォールバック相性占い
-        const fallback = {
-          headline: `${me.rhythms[0] || 'ゆうきち'}×${user.rhythms[0]}の化学反応コンビ！`,
-          session_image: `${me.nickname}さんの「${me.part}」と${user.nickname}さんの「${user.part}」が向かい合うと、序盤から心地よいグルーヴが生まれます。${user.bachi.material}の響きにあなたのバチ捌きが重なり、後半は笑顔で汗だくになる熱い掛け合いになること間違いなし！`,
-          advice: `まずは「${user.rhythms[0]}」で1曲合わせたあと、お気に入りの衣装（${user.costumes[0]}）やバチのこだわりトークで盛り上がるのがおすすめです！`,
-        };
-        renderAICompatResult(fallback, compat, user, true);
-      }
+      document.getElementById('tab-discover').className = tab === 'discover'
+        ? 'px-4 py-2.5 text-sm font-bold border-b-2 border-[#e5b85c] gold-text'
+        : 'px-4 py-2.5 text-sm font-bold border-b-2 border-transparent text-stone-400 hover:text-stone-200';
+      document.getElementById('tab-profile').className = tab === 'profile'
+        ? 'px-4 py-2.5 text-sm font-bold border-b-2 border-[#e5b85c] gold-text'
+        : 'px-4 py-2.5 text-sm font-bold border-b-2 border-transparent text-stone-400 hover:text-stone-200';
     }
 
-    function renderAICompatResult(res, compat, user, isFallback) {
-      const body = document.getElementById('ai-compat-body');
-      body.innerHTML = `
-        <div class="text-center p-4 rounded-2xl bg-yamabuki/15 border border-yamabuki/40">
-          <span class="text-[11px] font-bold text-tobi">${isFallback ? 'ローカル相性占い' : 'Gemini AI リアルタイム占い'}</span>
-          <h4 class="font-serif font-extrabold text-lg sm:text-xl text-kuro mt-1">「${res.headline}」</h4>
-          <div class="flex justify-center gap-4 mt-2 text-xs font-bold text-tobi">
-            <span>🥁 セッション相性 ${compat.sessionScore}%</span>
-            <span>💛 パートナー相性 ${compat.partnerScore}%</span>
-          </div>
-        </div>
-        <div class="p-4 rounded-2xl bg-white border border-tobi/15 space-y-1.5">
-          <h5 class="text-xs font-bold text-yamabuki">🥁 二人の掛け合いイメージ</h5>
-          <p class="text-sm text-kuro leading-relaxed">${res.session_image}</p>
-        </div>
-        <div class="p-4 rounded-2xl bg-white border border-tobi/15 space-y-1.5">
-          <h5 class="text-xs font-bold text-tobi">💡 仲良くなるためのおすすめプラン</h5>
-          <p class="text-sm text-kuro leading-relaxed">${res.advice}</p>
-        </div>
-        <button
-          type="button"
-          onclick="closeModal('ai-compat-modal'); handleApproach('${user.id}', 'session');"
-          class="w-full py-3.5 rounded-xl bg-kuro hover:bg-tobi text-kogane font-extrabold text-sm shadow-md transition-all"
-        >
-          🥁 ${user.nickname} さんに「一緒に叩こう！」を送る
-        </button>
-      `;
-    }
-
-    // =========================================================
-    // 6. ユーティリティ（モーダル・トースト）
-    // =========================================================
-    function closeModal(id) {
-      document.getElementById(id).classList.add('hidden');
-    }
-
-    function showToast(message, type = 'info') {
-      const container = document.getElementById('toast-container');
-      const toast = document.createElement('div');
-      const styles = {
-        success: 'bg-kuro text-kogane border-yamabuki',
-        error: 'bg-red-700 text-white border-red-400',
-        info: 'bg-tobi text-washi border-yamabuki/60',
-      };
-      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-lg text-xs sm:text-sm font-bold animate-fade-in ${styles[type] || styles.info}`;
-      toast.textContent = message;
-      container.appendChild(toast);
-      setTimeout(() => {
-        toast.classList.add('opacity-0', 'transition-opacity', 'duration-300');
-        setTimeout(() => toast.remove(), 300);
-      }, 3200);
-    }
+    init();
   </script>
 </body>
 </html>
