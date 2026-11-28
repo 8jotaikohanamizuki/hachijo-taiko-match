@@ -1,1 +1,12 @@
+name = "hachijo-taiko-match"
+main = "src/index.ts"
+compatibility_date = "2024-11-01"
 
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "hachijo-taiko-db"
+database_id = "c615f733-c2c6-418a-996d-5ac9ee35c23c"
