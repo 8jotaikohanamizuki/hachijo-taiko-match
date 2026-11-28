@@ -10,3 +10,6 @@ binding = "ASSETS"
 binding = "DB"
 database_name = "hachijo-taiko-db"
 database_id = "c615f733-c2c6-418a-996d-5ac9ee35c23c"
+
+[vars]
+GOOGLE_CLIENT_ID = "183286806876-5dfklb9j409mt94ir409gakoag2fpdn1.apps.googleusercontent.com"
