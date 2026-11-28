@@ -224,4 +224,350 @@
               <input type="checkbox" id="r-1" value="ユウキチ" class="hidden chip-check" />
               <label for="r-1" class="cursor-pointer border border-[#382e27] rounded-lg px-3 py-1 text-xs">ユウキチ</label>
               <input type="checkbox" id="r-2" value="ホンバタキ" class="hidden chip-check" />
-              <label for="r-2" class="cursor-pointer border border-[#
+              <label for="r-2" class="cursor-pointer border border-[#382e27] rounded-lg px-3 py-1 text-xs">ホンバタキ</label>
+              <input type="checkbox" id="r-3" value="しゃばたき" class="hidden chip-check" />
+              <label for="r-3" class="cursor-pointer border border-[#382e27] rounded-lg px-3 py-1 text-xs">しゃばたき</label>
+              <input type="checkbox" id="r-4" value="下拍子" class="hidden chip-check" />
+              <label for="r-4" class="cursor-pointer border border-[#382e27] rounded-lg px-3 py-1 text-xs">下拍子</label>
+              <input type="checkbox" id="r-5" value="上拍子" class="hidden chip-check" />
+              <label for="r-5" class="cursor-pointer border border-[#382e27] rounded-lg px-3 py-1 text-xs">上拍子</label>
+              <input type="checkbox" id="r-6" value="唄" class="hidden chip-check" />
+              <label for="r-6" class="cursor-pointer border border-[#382e27] rounded-lg px-3 py-1 text-xs">唄</label>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs text-stone-300 mb-1.5">好きな衣装スタイル</label>
+            <div class="flex flex-wrap gap-2 mb-2">
+              <input type="checkbox" id="c-1" value="黄八丈（正統派）" class="hidden chip-check" />
+              <label for="c-1" class="cursor-pointer border border-[#382e27] rounded-lg px-3 py-1 text-xs">黄八丈（正統派）</label>
+              <input type="checkbox" id="c-2" value="浴衣・着流し" class="hidden chip-check" />
+              <label for="c-2" class="cursor-pointer border border-[#382e27] rounded-lg px-3 py-1 text-xs">浴衣・着流し</label>
+              <input type="checkbox" id="c-3" value="法被（はっぴ）・半纏" class="hidden chip-check" />
+              <label for="c-3" class="cursor-pointer border border-[#382e27] rounded-lg px-3 py-1 text-xs">法被（はっぴ）・半纏</label>
+              <input type="checkbox" id="c-4" value="腹掛け・股引・サラシ" class="hidden chip-check" />
+              <label for="c-4" class="cursor-pointer border border-[#382e27] rounded-lg px-3 py-1 text-xs">腹掛け・股引・サラシ</label>
+              <input type="checkbox" id="c-5" value="Tシャツ・動きやすい練習着" class="hidden chip-check" />
+              <label for="c-5" class="cursor-pointer border border-[#382e27] rounded-lg px-3 py-1 text-xs">Tシャツ・動きやすい練習着</label>
+            </div>
+            <input type="text" id="f-costume_other" placeholder="その他の衣装こだわり（自由記入：例 帯の結び方、地下足袋派など）" class="w-full bg-[#14110f] border border-[#382e27] rounded-lg px-3 py-2 text-xs" />
+          </div>
+
+          <div>
+            <label class="block text-xs text-stone-300 mb-1">プレイスタイル・自己紹介</label>
+            <textarea id="f-play_style" rows="3" placeholder="例：下拍子でどっしり支えるのが好きです！上拍子で自由に暴れてくれる人と叩きたいです。" class="w-full bg-[#14110f] border border-[#382e27] rounded-lg px-3 py-2 text-sm"></textarea>
+          </div>
+        </div>
+
+        <!-- AI性格診断セクション -->
+        <div class="card-bg rounded-xl p-5 border gold-border space-y-3">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <h3 class="font-bold text-base gold-text">3. Gemini AI 八丈太鼓・打ち手性格診断</h3>
+              <p class="text-xs text-stone-400">入力したバチ・リズム・スタイルの情報から、AI師範があなたの打ち手タイプと相性を診断します。</p>
+            </div>
+            <button type="button" onclick="runDiagnosis()" id="btn-diagnose" class="bg-[#2e241d] border gold-border gold-text px-4 py-2 rounded-lg text-xs font-bold hover:bg-[#3d2f26] transition whitespace-nowrap">
+              ✨ AIで性格診断を実行する
+            </button>
+          </div>
+
+          <div id="diagnosis-box" class="hidden bg-[#14110f] rounded-lg p-4 border border-[#382e27] space-y-2">
+            <div class="text-xs text-stone-400">あなたの打ち手タイプ：</div>
+            <div id="diag-type" class="text-lg font-bold gold-text"></div>
+            <div id="diag-catch" class="text-xs font-bold text-amber-200"></div>
+            <p id="diag-analysis" class="text-xs text-stone-300 leading-relaxed pt-1"></p>
+            <div class="pt-2 border-t border-[#29221e]">
+              <span class="text-xs font-bold gold-text">相性最高のパートナー：</span>
+              <span id="diag-partner" class="text-xs text-stone-300"></span>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" id="btn-save" class="w-full gold-bg py-3.5 rounded-xl font-bold text-base hover:opacity-90 transition shadow-lg">
+          💾 プロフィールと診断結果を保存して公開する
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    let currentUser = null;
+    let allUsers = [];
+    let myLikes = [];
+    let currentDiagnosis = null;
+    let currentFilter = 'all';
+
+    async function init() {
+      const meRes = await fetch('/api/me');
+      const meData = await meRes.json();
+      const authArea = document.getElementById('auth-area');
+
+      if (meData.loggedIn) {
+        currentUser = meData;
+        authArea.innerHTML = `
+          <span class="text-xs text-stone-300 hidden sm:inline">${meData.profile?.nickname || meData.auth.name} さん</span>
+          <a href="/api/auth/logout" class="text-xs border border-[#382e27] px-3 py-1.5 rounded-lg text-stone-300 hover:bg-[#29221e]">ログアウト</a>
+        `;
+        document.getElementById('profile-form').classList.remove('hidden');
+        fillProfileForm(meData.profile, meData.auth);
+      } else {
+        authArea.innerHTML = `
+          <a href="/api/auth/login" class="gold-bg text-xs font-bold px-3.5 py-2 rounded-lg">Googleログイン</a>
+        `;
+        document.getElementById('login-banner').classList.remove('hidden');
+        document.getElementById('profile-login-required').classList.remove('hidden');
+      }
+
+      await loadUsers();
+    }
+
+    function fillProfileForm(p, auth) {
+      if (!p) {
+        document.getElementById('f-nickname').value = auth.name || '';
+        return;
+      }
+      document.getElementById('f-nickname').value = p.nickname || '';
+      document.getElementById('f-region').value = p.region || '東京都（23区・多摩）';
+      document.getElementById('f-activity_area').value = p.activity_area || '';
+      document.getElementById('f-mobility').value = p.mobility || '地元・近場メイン';
+      document.getElementById('f-gender_identity').value = p.gender_identity || '回答しない';
+      document.getElementById('f-show_gender').checked = p.show_gender === 1;
+      document.getElementById('f-session_target').value = p.session_target || '性別問わず誰でも歓迎';
+      document.getElementById('f-dominant_hand').value = p.dominant_hand || '右利き';
+      document.getElementById('f-bachi_length').value = p.bachi_length || '標準（39〜41cm）';
+      document.getElementById('f-bachi_thickness').value = p.bachi_thickness || '標準（2.3〜2.5cm）';
+      document.getElementById('f-bachi_weight').value = p.bachi_weight || 'バランス型';
+      document.getElementById('f-bachi_material').value = p.bachi_material || 'ヒノキ';
+      document.getElementById('f-costume_other').value = p.costume_other || '';
+      document.getElementById('f-play_style').value = p.play_style || '';
+
+      setCheckboxes(['p-session', 'p-romance'], JSON.parse(p.purposes || '[]'));
+      setCheckboxes(['rt-all', 'rt-m', 'rt-f', 'rt-nb'], JSON.parse(p.romance_targets || '[]'));
+      setCheckboxes(['r-1', 'r-2', 'r-3', 'r-4', 'r-5', 'r-6'], JSON.parse(p.rhythms || '[]'));
+      setCheckboxes(['c-1', 'c-2', 'c-3', 'c-4', 'c-5'], JSON.parse(p.costumes || '[]'));
+
+      if (p.diagnosis_json) {
+        try {
+          currentDiagnosis = JSON.parse(p.diagnosis_json);
+          renderDiagnosis(currentDiagnosis);
+        } catch {}
+      }
+    }
+
+    function setCheckboxes(ids, values) {
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.checked = values.includes(el.value);
+      });
+    }
+
+    function getCheckedValues(ids) {
+      return ids.map(id => document.getElementById(id)).filter(el => el && el.checked).map(el => el.value);
+    }
+
+    function collectFormData() {
+      return {
+        nickname: document.getElementById('f-nickname').value,
+        region: document.getElementById('f-region').value,
+        activity_area: document.getElementById('f-activity_area').value,
+        mobility: document.getElementById('f-mobility').value,
+        gender_identity: document.getElementById('f-gender_identity').value,
+        show_gender: document.getElementById('f-show_gender').checked,
+        purposes: getCheckedValues(['p-session', 'p-romance']),
+        session_target: document.getElementById('f-session_target').value,
+        romance_targets: getCheckedValues(['rt-all', 'rt-m', 'rt-f', 'rt-nb']),
+        dominant_hand: document.getElementById('f-dominant_hand').value,
+        bachi_length: document.getElementById('f-bachi_length').value,
+        bachi_thickness: document.getElementById('f-bachi_thickness').value,
+        bachi_weight: document.getElementById('f-bachi_weight').value,
+        bachi_material: document.getElementById('f-bachi_material').value,
+        rhythms: getCheckedValues(['r-1', 'r-2', 'r-3', 'r-4', 'r-5', 'r-6']),
+        costumes: getCheckedValues(['c-1', 'c-2', 'c-3', 'c-4', 'c-5']),
+        costume_other: document.getElementById('f-costume_other').value,
+        play_style: document.getElementById('f-play_style').value,
+        diagnosis_type: currentDiagnosis?.type_name || '',
+        diagnosis_json: currentDiagnosis
+      };
+    }
+
+    async function runDiagnosis() {
+      const btn = document.getElementById('btn-diagnose');
+      btn.disabled = true;
+      btn.textContent = '🥁 AI師範が診断中...（数秒お待ちください）';
+      try {
+        const res = await fetch('/api/diagnose', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(collectFormData())
+        });
+        const data = await res.json();
+        if (data.ok) {
+          currentDiagnosis = data.result;
+          renderDiagnosis(currentDiagnosis);
+        } else {
+          alert('診断エラー: ' + (data.error || '不明なエラー'));
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '✨ AIで性格診断を再実行する';
+      }
+    }
+
+    function renderDiagnosis(d) {
+      document.getElementById('diagnosis-box').classList.remove('hidden');
+      document.getElementById('diag-type').textContent = d.type_name;
+      document.getElementById('diag-catch').textContent = '「' + d.catchphrase + '」';
+      document.getElementById('diag-analysis').textContent = d.analysis;
+      document.getElementById('diag-partner').textContent = d.best_partner;
+    }
+
+    async function saveProfile(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btn-save');
+      btn.disabled = true;
+      btn.textContent = '保存中...';
+      try {
+        const res = await fetch('/api/profile', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(collectFormData())
+        });
+        if (res.ok) {
+          alert('プロフィールを保存しました！');
+          await loadUsers();
+          switchTab('discover');
+        } else {
+          alert('保存に失敗しました');
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '💾 プロフィールと診断結果を保存して公開する';
+      }
+    }
+
+    async function loadUsers() {
+      const res = await fetch('/api/users');
+      const data = await res.json();
+      allUsers = data.users || [];
+      myLikes = data.myLikes || [];
+      renderUsers();
+    }
+
+    function filterUsers(type) {
+      currentFilter = type;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.filter === type) {
+          btn.className = 'filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-[#c89d4c] text-[#14110f]';
+        } else {
+          btn.className = 'filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-[#29221e] text-stone-300 border border-[#382e27]';
+        }
+      });
+      renderUsers();
+    }
+
+    function renderUsers() {
+      const grid = document.getElementById('users-grid');
+      const filtered = allUsers.filter(u => {
+        const purposes = JSON.parse(u.purposes || '[]');
+        if (currentFilter === 'session') return purposes.includes('太鼓セッション・練習仲間');
+        if (currentFilter === 'romance') return purposes.includes('パートナー・恋愛も意識');
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-2 card-bg rounded-xl p-8 text-center text-sm text-stone-400">まだ該当する打ち手がいません。「マイプロフィール」から最初の1人として登録しましょう！</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(u => {
+        const purposes = JSON.parse(u.purposes || '[]');
+        const rhythms = JSON.parse(u.rhythms || '[]');
+        const costumes = JSON.parse(u.costumes || '[]');
+        const isMe = currentUser && currentUser.auth.id === u.id;
+        const likedSession = myLikes.some(l => l.to_user_id === u.id && l.like_type === 'session');
+        const likedRomance = myLikes.some(l => l.to_user_id === u.id && l.like_type === 'romance');
+
+        return `
+          <div class="card-bg rounded-xl p-5 flex flex-col justify-between space-y-4">
+            <div class="space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h3 class="font-bold text-base text-white">${u.nickname}</h3>
+                    ${u.show_gender ? `<span class="text-[11px] bg-[#29221e] px-2 py-0.5 rounded text-stone-300">${u.gender_identity}</span>` : ''}
+                    ${isMe ? `<span class="text-[11px] gold-bg px-2 py-0.5 rounded font-bold">あなた</span>` : ''}
+                  </div>
+                  <p class="text-xs text-stone-400 mt-0.5">📍 ${u.region} ${u.activity_area ? `(${u.activity_area})` : ''} / ${u.mobility}</p>
+                </div>
+              </div>
+
+              ${u.diagnosis_type ? `<div class="bg-[#14110f] border border-[#382e27] rounded-lg px-3 py-1.5 text-xs gold-text font-bold">✨ ${u.diagnosis_type}</div>` : ''}
+
+              <div class="flex flex-wrap gap-1">
+                ${purposes.map(p => `<span class="text-[11px] bg-[#2e241d] text-amber-200 px-2 py-0.5 rounded">${p}</span>`).join('')}
+              </div>
+
+              <div class="text-xs text-stone-300 bg-[#14110f] p-2.5 rounded-lg space-y-1">
+                ${u.dominant_hand ? `<div><span class="text-stone-400">✋ 利き手：</span>${u.dominant_hand}</div>` : ''}
+                <div><span class="text-stone-400">🥢 バチ：</span>${u.bachi_material} / ${u.bachi_length} / ${u.bachi_thickness} / ${u.bachi_weight}</div>
+                ${rhythms.length ? `<div><span class="text-stone-400">🎵 リズム：</span>${rhythms.join('・')}</div>` : ''}
+                ${costumes.length ? `<div><span class="text-stone-400">👘 衣装：</span>${costumes.join('・')} ${u.costume_other || ''}</div>` : ''}
+              </div>
+
+              ${u.play_style ? `<p class="text-xs text-stone-300 leading-relaxed">${u.play_style}</p>` : ''}
+            </div>
+
+            ${!isMe ? `
+              <div class="flex gap-2 pt-2 border-t border-[#382e27]">
+                <button onclick="sendLike('${u.id}', 'session')" ${likedSession ? 'disabled' : ''} class="flex-1 py-2 rounded-lg text-xs font-bold transition ${likedSession ? 'bg-stone-700 text-stone-400' : 'bg-[#2e241d] gold-text border gold-border hover:bg-[#3d2f26]'}">
+                  ${likedSession ? '✓ 叩こう！送信済' : '🥁 一緒に叩こう！'}
+                </button>
+                ${purposes.includes('パートナー・恋愛も意識') ? `
+                  <button onclick="sendLike('${u.id}', 'romance')" ${likedRomance ? 'disabled' : ''} class="flex-1 py-2 rounded-lg text-xs font-bold transition ${likedRomance ? 'bg-stone-700 text-stone-400' : 'gold-bg hover:opacity-90'}">
+                    ${likedRomance ? '✓ 気になる送信済' : '💛 気になる！'}
+                  </button>
+                ` : ''}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function sendLike(toUserId, likeType) {
+      if (!currentUser) {
+        alert('「いいね！」を送るにはGoogleログインが必要です。');
+        return;
+      }
+      const res = await fetch('/api/like', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ to_user_id: toUserId, like_type: likeType })
+      });
+      const data = await res.json();
+      if (data.ok) {
+        if (data.matched) {
+          alert(`🎉 マッチング成立しました！\nお互いに希望が一致しました。\n連絡先メールアドレス: ${data.matchedEmail}`);
+        } else {
+          alert('送信しました！相手からも反応があるとマッチング成立になります。');
+        }
+        await loadUsers();
+      }
+    }
+
+    function switchTab(tab) {
+      document.getElementById('view-discover').classList.toggle('hidden', tab !== 'discover');
+      document.getElementById('view-profile').classList.toggle('hidden', tab !== 'profile');
+
+      document.getElementById('tab-discover').className = tab === 'discover'
+        ? 'px-4 py-2.5 text-sm font-bold border-b-2 border-[#e5b85c] gold-text'
+        : 'px-4 py-2.5 text-sm font-bold border-b-2 border-transparent text-stone-400 hover:text-stone-200';
+      document.getElementById('tab-profile').className = tab === 'profile'
+        ? 'px-4 py-2.5 text-sm font-bold border-b-2 border-[#e5b85c] gold-text'
+        : 'px-4 py-2.5 text-sm font-bold border-b-2 border-transparent text-stone-400 hover:text-stone-200';
+    }
+
+    init();
+  </script>
+</body>
+</html>
