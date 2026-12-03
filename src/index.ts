@@ -244,8 +244,9 @@ export default {
   "best_partner": "相性最高のパートナー像（60文字程度）"
 }`;
 
+      const model = (env.GEMINI_MODEL || 'gemini-3.5-flash-lite').trim();
       const geminiRes = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
         {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
